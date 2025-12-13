@@ -2,47 +2,95 @@ import { Howl } from 'howler'
 
 const AUDIO_MUTED_KEY = 'tic-tac-glow-audio-muted'
 
+// Background music tracks (add more files as needed)
+const BACKGROUND_TRACKS = [
+  '/sounds/background-music.mp3',
+  '/sounds/background-music-2.mp3',
+  '/sounds/background-music-3.mp3'
+]
+
 export const useAudio = () => {
   const sounds = useState<Map<string, Howl>>('sounds', () => new Map())
   const backgroundMusic = useState<Howl | null>('bgMusic', () => null)
   const isMuted = useState('audioMuted', () => false)
+  const isPreloaded = useState('audioPreloaded', () => false)
   const isInitialized = useState('audioInitialized', () => false)
+  const currentTrackIndex = useState('currentTrackIndex', () => -1)
 
   const musicVolume = ref(0.3)
   const sfxVolume = ref(0.6)
 
-  const init = () => {
-    if (isInitialized.value || !import.meta.client) return
+  // Preload all audio files (call on page load)
+  const preload = () => {
+    if (isPreloaded.value || !import.meta.client) return
 
-    // Load sound effects
-    sounds.value.set('click', new Howl({
-      src: ['/sounds/click.mp3'],
-      volume: sfxVolume.value
-    }))
-    sounds.value.set('win', new Howl({
-      src: ['/sounds/win.mp3'],
-      volume: sfxVolume.value
-    }))
-    sounds.value.set('lose', new Howl({
-      src: ['/sounds/lose.mp3'],
-      volume: sfxVolume.value
-    }))
-    sounds.value.set('draw', new Howl({
-      src: ['/sounds/draw.mp3'],
-      volume: sfxVolume.value
-    }))
-
-    // Load background music
-    backgroundMusic.value = new Howl({
-      src: ['/sounds/background-music.mp3'],
-      loop: true,
-      volume: musicVolume.value
-    })
-
-    // Load muted state from localStorage
+    // Load muted state from localStorage first
     const savedMuted = localStorage.getItem(AUDIO_MUTED_KEY)
     isMuted.value = savedMuted === 'true'
 
+    // Preload sound effects
+    sounds.value.set('click', new Howl({
+      src: ['/sounds/click.mp3'],
+      volume: sfxVolume.value,
+      preload: true
+    }))
+    sounds.value.set('win', new Howl({
+      src: ['/sounds/win.mp3'],
+      volume: sfxVolume.value,
+      preload: true
+    }))
+    sounds.value.set('lose', new Howl({
+      src: ['/sounds/lose.mp3'],
+      volume: sfxVolume.value,
+      preload: true
+    }))
+    sounds.value.set('draw', new Howl({
+      src: ['/sounds/draw.mp3'],
+      volume: sfxVolume.value,
+      preload: true
+    }))
+
+    // Select random background music track
+    const availableTracks = BACKGROUND_TRACKS.filter(track => {
+      // We'll try to load all, but only use ones that exist
+      return true
+    })
+    
+    // Pick a random track
+    const randomIndex = Math.floor(Math.random() * availableTracks.length)
+    currentTrackIndex.value = randomIndex
+    
+    // Preload the selected background music
+    backgroundMusic.value = new Howl({
+      src: [availableTracks[randomIndex]],
+      loop: true,
+      volume: musicVolume.value,
+      preload: true,
+      onloaderror: () => {
+        // If this track fails, try the first one as fallback
+        if (randomIndex !== 0) {
+          backgroundMusic.value = new Howl({
+            src: [BACKGROUND_TRACKS[0]],
+            loop: true,
+            volume: musicVolume.value,
+            preload: true
+          })
+        }
+      }
+    })
+
+    isPreloaded.value = true
+  }
+
+  // Initialize audio (kept for compatibility, but preload does the work now)
+  const init = () => {
+    if (!import.meta.client) return
+    
+    // Preload if not already done
+    if (!isPreloaded.value) {
+      preload()
+    }
+    
     isInitialized.value = true
   }
 
@@ -103,6 +151,7 @@ export const useAudio = () => {
   }
 
   return {
+    preload,
     init,
     playSound,
     playBackgroundMusic,
@@ -113,6 +162,7 @@ export const useAudio = () => {
     setMuted,
     isMuted: readonly(isMuted),
     isInitialized: readonly(isInitialized),
+    isPreloaded: readonly(isPreloaded),
     musicVolume,
     sfxVolume
   }

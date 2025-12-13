@@ -2,7 +2,7 @@
 // Initialize theme
 const { initTheme } = useTheme()
 const { checkReducedMotion } = useReducedMotion()
-const { playSound, fadeBackgroundMusic, init: initAudio, playBackgroundMusic } = useAudio()
+const { playSound, fadeBackgroundMusic, init: initAudio, playBackgroundMusic, preload: preloadAudio } = useAudio()
 
 // Game state
 const gameStarted = ref(false)
@@ -60,6 +60,8 @@ onMounted(() => {
   initTheme()
   initDifficulty()
   checkReducedMotion()
+  // Preload audio files so they're ready when game starts
+  preloadAudio()
 })
 
 // Page meta
