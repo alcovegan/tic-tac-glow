@@ -57,3 +57,12 @@ export function isGameOver(board: Board): boolean {
   return checkWinner(board).winner !== null || checkDraw(board)
 }
 
+/**
+ * Get a random empty cell (for Easy mode)
+ */
+export function getRandomMove(board: Board): number {
+  const emptyCells = getEmptyCells(board)
+  const randomIndex = Math.floor(Math.random() * emptyCells.length)
+  return emptyCells[randomIndex]
+}
+

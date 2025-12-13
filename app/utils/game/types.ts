@@ -3,6 +3,7 @@ export type CellValue = Player | null
 export type Board = CellValue[]
 export type GameStatus = 'playing' | 'win' | 'lose' | 'draw'
 export type WinningLine = number[] | null
+export type Difficulty = 'easy' | 'hard'
 
 export interface GameState {
   board: Board

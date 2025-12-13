@@ -1,22 +1,21 @@
 <script setup lang="ts">
 // Initialize theme
 const { initTheme } = useTheme()
-const { checkReducedMotion, prefersReducedMotion } = useReducedMotion()
+const { checkReducedMotion } = useReducedMotion()
 const { playSound, fadeBackgroundMusic, init: initAudio, playBackgroundMusic } = useAudio()
 
 // Game state
 const gameStarted = ref(false)
 
 // Initialize game
-const {
-  state,
-  showToast,
-  toastMessage,
+const { 
+  state, 
+  showToast, 
+  toastMessage, 
   showModal,
-  handleCellClick,
+  handleCellClick, 
   resetGame,
-  closeModal,
-  displayToast
+  initDifficulty
 } = useGame()
 
 // Track if confetti should trigger
@@ -41,13 +40,6 @@ const onPlayAgain = () => {
   triggerConfetti.value = false
 }
 
-// Go back to start screen
-const goToStart = () => {
-  resetGame()
-  triggerConfetti.value = false
-  gameStarted.value = false
-}
-
 // Watch for game end to play sounds and trigger effects
 watch(() => state.value.gameStatus, (newStatus) => {
   if (newStatus === 'win') {
@@ -66,6 +58,7 @@ watch(() => state.value.gameStatus, (newStatus) => {
 
 onMounted(() => {
   initTheme()
+  initDifficulty()
   checkReducedMotion()
 })
 
@@ -88,15 +81,12 @@ useHead({
       <div :class="$style.startScreen">
         <h1 :class="$style.logo">TicTacGlow</h1>
         <p :class="$style.tagline">Выиграй и получи промокод! 🎁</p>
-
+        
         <button :class="$style.startButton" @click="startGame">
           Начать игру
         </button>
 
-        <div :class="$style.settings">
-          <AudioSoundControl />
-          <UIThemeToggle />
-        </div>
+        <UISettingsPanel />
       </div>
     </template>
 
@@ -207,13 +197,6 @@ useHead({
   outline-offset: 4px;
 }
 
-.settings {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-m);
-  margin-top: var(--spacing-m);
-}
-
 /* ========== Game Screen ========== */
 .gameScreen {
   display: flex;
@@ -235,15 +218,10 @@ useHead({
   .logo {
     font-size: 2.25rem;
   }
-
+  
   .startButton {
     padding: var(--spacing-s) var(--spacing-l);
     font-size: 1.125rem;
-  }
-
-  .settings {
-    flex-direction: column;
-    gap: var(--spacing-s);
   }
 }
 </style>

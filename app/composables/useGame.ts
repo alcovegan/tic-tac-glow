@@ -1,7 +1,10 @@
-import type { GameState } from '~/utils/game/types'
-import { checkWinner, checkDraw, createEmptyBoard } from '~/utils/game/gameLogic'
+import type { GameState, Difficulty } from '~/utils/game/types'
+import { checkWinner, checkDraw, createEmptyBoard, getRandomMove } from '~/utils/game/gameLogic'
 import { getBestMove } from '~/utils/game/minimax'
 import { generatePromoCode } from '~/utils/promo/generatePromo'
+
+// Global difficulty state (persisted)
+const difficulty = ref<Difficulty>('easy')
 
 export const useGame = () => {
   const state = ref<GameState>({
@@ -20,6 +23,23 @@ export const useGame = () => {
 
   // Modal state
   const showModal = ref(false)
+
+  // Initialize difficulty from localStorage
+  const initDifficulty = () => {
+    if (import.meta.client) {
+      const saved = localStorage.getItem('difficulty')
+      if (saved === 'easy' || saved === 'hard') {
+        difficulty.value = saved
+      }
+    }
+  }
+
+  const setDifficulty = (newDifficulty: Difficulty) => {
+    difficulty.value = newDifficulty
+    if (import.meta.client) {
+      localStorage.setItem('difficulty', newDifficulty)
+    }
+  }
 
   const displayToast = (message: string, duration = 1200) => {
     toastMessage.value = message
@@ -42,6 +62,14 @@ export const useGame = () => {
     } catch (error) {
       console.error('Failed to send telegram message:', error)
     }
+  }
+
+  // Get computer move based on difficulty
+  const getComputerMove = (board: (string | null)[]) => {
+    if (difficulty.value === 'easy') {
+      return getRandomMove(board)
+    }
+    return getBestMove(board)
   }
 
   const handleCellClick = async (index: number) => {
@@ -80,8 +108,8 @@ export const useGame = () => {
     const delay = Math.random() * 160 + 220
 
     setTimeout(async () => {
-      const bestMove = getBestMove(state.value.board)
-      state.value.board[bestMove] = 'O'
+      const computerMove = getComputerMove(state.value.board)
+      state.value.board[computerMove] = 'O'
 
       // Check for computer win
       const computerResult = checkWinner(state.value.board)
@@ -120,13 +148,15 @@ export const useGame = () => {
 
   return {
     state: readonly(state),
+    difficulty: readonly(difficulty),
     showToast: readonly(showToast),
     toastMessage: readonly(toastMessage),
     showModal: readonly(showModal),
     handleCellClick,
     resetGame,
     closeModal,
-    displayToast
+    displayToast,
+    initDifficulty,
+    setDifficulty
   }
 }
-
