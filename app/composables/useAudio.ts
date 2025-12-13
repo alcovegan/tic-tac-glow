@@ -55,11 +55,11 @@ export const useAudio = () => {
       // We'll try to load all, but only use ones that exist
       return true
     })
-    
+
     // Pick a random track
     const randomIndex = Math.floor(Math.random() * availableTracks.length)
     currentTrackIndex.value = randomIndex
-    
+
     // Preload the selected background music
     backgroundMusic.value = new Howl({
       src: [availableTracks[randomIndex]],
@@ -85,12 +85,12 @@ export const useAudio = () => {
   // Initialize audio (kept for compatibility, but preload does the work now)
   const init = () => {
     if (!import.meta.client) return
-    
+
     // Preload if not already done
     if (!isPreloaded.value) {
       preload()
     }
-    
+
     isInitialized.value = true
   }
 

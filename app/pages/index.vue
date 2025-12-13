@@ -135,7 +135,8 @@ useHead({
 
 <style module>
 .page {
-  min-height: 100vh;
+  height: 100%;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -143,6 +144,7 @@ useHead({
   padding: var(--spacing-m);
   position: relative;
   z-index: 1;
+  overflow: hidden;
 }
 
 /* ========== Start Screen ========== */
