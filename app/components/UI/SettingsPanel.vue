@@ -104,7 +104,7 @@ const themes = [
 }
 
 .option {
-  flex: 1;
+  flex: 1 1 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -117,6 +117,8 @@ const themes = [
   transition: all 0.2s var(--ease-standard);
   font-family: inherit;
   min-height: 48px;
+  min-width: 0;
+  color: var(--text);
 }
 
 .option:hover {

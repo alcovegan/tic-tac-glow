@@ -44,7 +44,7 @@ export const useGame = () => {
   const displayToast = (message: string, duration = 1200) => {
     toastMessage.value = message
     showToast.value = true
-    
+
     setTimeout(() => {
       showToast.value = false
     }, duration)

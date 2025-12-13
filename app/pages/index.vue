@@ -8,12 +8,12 @@ const { playSound, fadeBackgroundMusic, init: initAudio, playBackgroundMusic } =
 const gameStarted = ref(false)
 
 // Initialize game
-const { 
-  state, 
-  showToast, 
-  toastMessage, 
+const {
+  state,
+  showToast,
+  toastMessage,
   showModal,
-  handleCellClick, 
+  handleCellClick,
   resetGame,
   initDifficulty
 } = useGame()
@@ -81,7 +81,7 @@ useHead({
       <div :class="$style.startScreen">
         <h1 :class="$style.logo">TicTacGlow</h1>
         <p :class="$style.tagline">Выиграй и получи промокод! 🎁</p>
-        
+
         <button :class="$style.startButton" @click="startGame">
           Начать игру
         </button>
@@ -218,7 +218,7 @@ useHead({
   .logo {
     font-size: 2.25rem;
   }
-  
+
   .startButton {
     padding: var(--spacing-s) var(--spacing-l);
     font-size: 1.125rem;
