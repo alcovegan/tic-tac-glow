@@ -2,15 +2,18 @@
 // Initialize theme
 const { initTheme } = useTheme()
 const { checkReducedMotion, prefersReducedMotion } = useReducedMotion()
-const { playSound, fadeBackgroundMusic } = useAudio()
+const { playSound, fadeBackgroundMusic, init: initAudio, playBackgroundMusic } = useAudio()
+
+// Game state
+const gameStarted = ref(false)
 
 // Initialize game
-const {
-  state,
-  showToast,
-  toastMessage,
+const { 
+  state, 
+  showToast, 
+  toastMessage, 
   showModal,
-  handleCellClick,
+  handleCellClick, 
   resetGame,
   closeModal,
   displayToast
@@ -18,6 +21,13 @@ const {
 
 // Track if confetti should trigger
 const triggerConfetti = ref(false)
+
+// Start game
+const startGame = () => {
+  initAudio()
+  playBackgroundMusic()
+  gameStarted.value = true
+}
 
 // Handle cell click with sound
 const onCellClick = (index: number) => {
@@ -29,6 +39,13 @@ const onCellClick = (index: number) => {
 const onPlayAgain = () => {
   resetGame()
   triggerConfetti.value = false
+}
+
+// Go back to start screen
+const goToStart = () => {
+  resetGame()
+  triggerConfetti.value = false
+  gameStarted.value = false
 }
 
 // Watch for game end to play sounds and trigger effects
@@ -66,44 +83,41 @@ useHead({
     <!-- Live background -->
     <EffectsBlobBackground />
 
-    <!-- Header -->
-    <header :class="$style.header">
-      <h1 :class="$style.title">TicTacGlow</h1>
-      <div :class="$style.controls">
-        <AudioSoundControl />
-        <UIThemeToggle />
+    <!-- Start Screen -->
+    <template v-if="!gameStarted">
+      <div :class="$style.startScreen">
+        <h1 :class="$style.logo">TicTacGlow</h1>
+        <p :class="$style.tagline">Выиграй и получи промокод! 🎁</p>
+        
+        <button :class="$style.startButton" @click="startGame">
+          Начать игру
+        </button>
+
+        <div :class="$style.settings">
+          <AudioSoundControl />
+          <UIThemeToggle />
+        </div>
       </div>
-    </header>
+    </template>
 
-    <!-- Main game area -->
-    <main :class="$style.main">
-      <GameStatus
-        :status="state.gameStatus"
-        :is-computer-thinking="state.isComputerThinking"
-      />
+    <!-- Game Screen -->
+    <template v-else>
+      <main :class="$style.gameScreen">
+        <GameStatus
+          :status="state.gameStatus"
+          :is-computer-thinking="state.isComputerThinking"
+        />
 
-      <GameBoard
-        :board="state.board"
-        :winning-line="state.winningLine"
-        :disabled="state.gameStatus !== 'playing' || state.isComputerThinking"
-        @cell-click="onCellClick"
-      />
+        <GameBoard
+          :board="state.board"
+          :winning-line="state.winningLine"
+          :disabled="state.gameStatus !== 'playing' || state.isComputerThinking"
+          @cell-click="onCellClick"
+        />
 
-      <!-- Reset button (only show when game is over) -->
-      <UIButton
-        v-if="state.gameStatus !== 'playing'"
-        :class="$style.resetButton"
-        variant="secondary"
-        @click="onPlayAgain"
-      >
-        🔄 Новая игра
-      </UIButton>
-    </main>
-
-    <!-- Footer -->
-    <footer :class="$style.footer">
-      <p :class="$style.footerText">Выиграй и получи промокод! 🎁</p>
-    </footer>
+        <p :class="$style.prizeHint">Выиграй и получи промокод! 🎁</p>
+      </main>
+    </template>
 
     <!-- Win/Lose/Draw Modal -->
     <UIWinModal
@@ -130,38 +144,78 @@ useHead({
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   padding: var(--spacing-m);
   position: relative;
   z-index: 1;
 }
 
-.header {
+/* ========== Start Screen ========== */
+.startScreen {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 500px;
-  margin-bottom: var(--spacing-l);
+  justify-content: center;
+  gap: var(--spacing-l);
+  text-align: center;
 }
 
-.title {
-  font-size: 1.75rem;
+.logo {
+  font-size: 3rem;
   font-weight: 700;
-  color: var(--text);
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  transition: all 0.4s ease-out;
 }
 
-.controls {
+.tagline {
+  font-size: 1.125rem;
+  color: var(--muted);
+  transition: color 0.4s ease-out;
+}
+
+.startButton {
+  padding: var(--spacing-m) var(--spacing-xl);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text);
+  background-color: var(--primary);
+  border: none;
+  border-radius: var(--radius-l);
+  cursor: pointer;
+  box-shadow: var(--shadow-m);
+  transition: all 0.3s var(--ease-standard);
+  min-height: 56px;
+}
+
+.startButton:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-l);
+  filter: brightness(1.05);
+}
+
+.startButton:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-s);
+}
+
+.startButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.settings {
   display: flex;
   align-items: center;
-  gap: var(--spacing-s);
+  gap: var(--spacing-m);
+  margin-top: var(--spacing-m);
 }
 
-.main {
-  flex: 1;
+/* ========== Game Screen ========== */
+.gameScreen {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -169,30 +223,27 @@ useHead({
   gap: var(--spacing-m);
 }
 
-.resetButton {
-  margin-top: var(--spacing-m);
-}
-
-.footer {
-  margin-top: var(--spacing-l);
-  text-align: center;
-}
-
-.footerText {
+.prizeHint {
   font-size: 0.875rem;
   color: var(--muted);
+  margin-top: var(--spacing-m);
+  transition: color 0.4s ease-out;
 }
 
-/* Responsive */
+/* ========== Responsive ========== */
 @media (max-width: 480px) {
-  .header {
+  .logo {
+    font-size: 2.25rem;
+  }
+  
+  .startButton {
+    padding: var(--spacing-s) var(--spacing-l);
+    font-size: 1.125rem;
+  }
+  
+  .settings {
     flex-direction: column;
     gap: var(--spacing-s);
   }
-
-  .title {
-    font-size: 1.5rem;
-  }
 }
 </style>
-
