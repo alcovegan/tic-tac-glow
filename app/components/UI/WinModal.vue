@@ -83,9 +83,13 @@ const subtitle = computed(() => {
 
 <style module>
 .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   min-width: 280px;
   max-width: 360px;
+  width: 100%;
 }
 
 .title {
@@ -93,6 +97,7 @@ const subtitle = computed(() => {
   font-weight: 700;
   color: var(--text);
   margin-bottom: var(--spacing-s);
+  width: 100%;
 }
 
 .subtitle {
@@ -100,6 +105,7 @@ const subtitle = computed(() => {
   color: var(--muted);
   margin-bottom: var(--spacing-l);
   line-height: 1.5;
+  width: 100%;
 }
 
 .promoSection {

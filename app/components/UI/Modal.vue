@@ -85,6 +85,10 @@ onUnmounted(() => {
 }
 
 .modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   background-color: var(--surface);
   border-radius: var(--radius-l);
   box-shadow: var(--shadow-l);

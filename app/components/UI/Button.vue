@@ -65,7 +65,7 @@ const handleClick = (event: MouseEvent) => {
 /* Variants */
 .primary {
   background-color: var(--primary);
-  color: var(--text);
+  color: var(--button-text, #FFFFFF);
   box-shadow: var(--shadow-s);
 }
 
@@ -82,7 +82,7 @@ const handleClick = (event: MouseEvent) => {
 
 .secondary {
   background-color: var(--secondary);
-  color: var(--text);
+  color: var(--button-text, #FFFFFF);
   box-shadow: var(--shadow-s);
 }
 
