@@ -35,50 +35,35 @@ defineProps<Props>()
   box-shadow: var(--shadow-m);
   font-weight: 500;
   z-index: 1100;
-  animation: toastEnter var(--t-m) var(--ease-out) forwards;
-}
-
-@keyframes toastEnter {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
 }
 </style>
 
 <style>
 .toast-enter-active {
-  animation: toastEnterGlobal var(--t-m) var(--ease-out) forwards;
+  transition: all 0.2s ease-out;
 }
 
 .toast-leave-active {
-  animation: toastExitGlobal var(--t-m) var(--ease-in) forwards;
+  transition: all 0.2s ease-in;
 }
 
-@keyframes toastEnterGlobal {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+.toast-enter-from {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
 }
 
-@keyframes toastExitGlobal {
-  from {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-50%) translateY(10px);
-  }
+.toast-enter-to {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast-leave-from {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
 }
 </style>
-

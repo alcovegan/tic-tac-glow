@@ -91,15 +91,20 @@ export const useGame = () => {
       state.value.winner = 'X'
       state.value.winningLine = playerResult.winningLine
       state.value.promoCode = generatePromoCode()
-      showModal.value = true
-      await sendTelegramMessage('win', state.value.promoCode)
+      // Show winning line for 1.2s before modal
+      setTimeout(() => {
+        showModal.value = true
+      }, 1200)
+      sendTelegramMessage('win', state.value.promoCode)
       return
     }
 
     // Check for draw
     if (checkDraw(state.value.board)) {
       state.value.gameStatus = 'draw'
-      showModal.value = true
+      setTimeout(() => {
+        showModal.value = true
+      }, 800)
       return
     }
 
@@ -120,11 +125,16 @@ export const useGame = () => {
         state.value.gameStatus = 'lose'
         state.value.winner = 'O'
         state.value.winningLine = computerResult.winningLine
-        showModal.value = true
-        await sendTelegramMessage('lose')
+        // Show winning line for 1.2s before modal
+        setTimeout(() => {
+          showModal.value = true
+        }, 1200)
+        sendTelegramMessage('lose')
       } else if (checkDraw(state.value.board)) {
         state.value.gameStatus = 'draw'
-        showModal.value = true
+        setTimeout(() => {
+          showModal.value = true
+        }, 800)
       }
 
       state.value.isComputerThinking = false

@@ -24,7 +24,7 @@ const handleCopy = async () => {
     isCopying.value = true
     await copyToClipboard(props.promoCode)
     displayToast('Скопировано!')
-    
+
     // Reset after a short delay
     setTimeout(() => {
       isCopying.value = false
