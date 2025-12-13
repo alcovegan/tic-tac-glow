@@ -122,6 +122,8 @@ onUnmounted(() => {
     right: var(--spacing-m);
     left: var(--spacing-m);
     max-width: none;
+    display: flex;
+    justify-content: center;
   }
 }
 </style>

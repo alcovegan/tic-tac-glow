@@ -179,7 +179,7 @@ const ariaLabel = computed(() => {
   .symbol-enter-active {
     animation: symbolFade 0.15s ease-out forwards;
   }
-  
+
   @keyframes symbolFade {
     from { opacity: 0; }
     to { opacity: 1; }

@@ -41,7 +41,7 @@ EOF'
 ### Как получить токены:
 
 1. **Bot Token**: напиши @BotFather → `/newbot`
-2. **Chat ID**: 
+2. **Chat ID**:
    - Добавь бота в чат
    - Открой `https://api.telegram.org/bot<TOKEN>/getUpdates`
    - Найди `"chat":{"id":...}`
