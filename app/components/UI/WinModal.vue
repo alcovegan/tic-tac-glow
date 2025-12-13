@@ -18,10 +18,9 @@ const { displayToast } = useGame()
 
 const handleCopy = async () => {
   if (props.promoCode) {
-    const success = await copyToClipboard(props.promoCode)
-    if (success) {
-      displayToast('Скопировано!')
-    }
+    await copyToClipboard(props.promoCode)
+    // Always show toast (clipboard usually works even if API returns error)
+    displayToast('Скопировано!')
   }
 }
 

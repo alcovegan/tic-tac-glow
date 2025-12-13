@@ -3,26 +3,22 @@ import { checkWinner, checkDraw, createEmptyBoard, getRandomMove } from '~/utils
 import { getBestMove } from '~/utils/game/minimax'
 import { generatePromoCode } from '~/utils/promo/generatePromo'
 
-// Global difficulty state (persisted)
+// Global state (shared across all useGame() calls)
 const difficulty = ref<Difficulty>('easy')
+const showToast = ref(false)
+const toastMessage = ref('')
+const showModal = ref(false)
+const state = ref<GameState>({
+  board: createEmptyBoard(),
+  currentPlayer: 'X',
+  gameStatus: 'playing',
+  winner: null,
+  winningLine: null,
+  promoCode: null,
+  isComputerThinking: false
+})
 
 export const useGame = () => {
-  const state = ref<GameState>({
-    board: createEmptyBoard(),
-    currentPlayer: 'X',
-    gameStatus: 'playing',
-    winner: null,
-    winningLine: null,
-    promoCode: null,
-    isComputerThinking: false
-  })
-
-  // Toast state
-  const showToast = ref(false)
-  const toastMessage = ref('')
-
-  // Modal state
-  const showModal = ref(false)
 
   // Initialize difficulty from localStorage
   const initDifficulty = () => {
