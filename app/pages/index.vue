@@ -83,10 +83,10 @@ useHead({
         <p :class="$style.tagline">Выиграй и получи промокод! 🎁</p>
 
         <button :class="$style.startButton" @click="startGame">
-          Начать игру
+          🎮 Начать игру
         </button>
 
-        <UISettingsPanel />
+        <UISettingsToggle />
       </div>
     </template>
 

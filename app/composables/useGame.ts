@@ -8,6 +8,7 @@ const difficulty = ref<Difficulty>('easy')
 const showToast = ref(false)
 const toastMessage = ref('')
 const showModal = ref(false)
+let toastTimeout: ReturnType<typeof setTimeout> | null = null
 const state = ref<GameState>({
   board: createEmptyBoard(),
   currentPlayer: 'X',
@@ -38,11 +39,17 @@ export const useGame = () => {
   }
 
   const displayToast = (message: string, duration = 1200) => {
+    // Clear existing timeout to prevent double toast
+    if (toastTimeout) {
+      clearTimeout(toastTimeout)
+    }
+    
     toastMessage.value = message
     showToast.value = true
 
-    setTimeout(() => {
+    toastTimeout = setTimeout(() => {
       showToast.value = false
+      toastTimeout = null
     }, duration)
   }
 
