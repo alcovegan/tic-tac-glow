@@ -227,4 +227,25 @@ useHead({
     font-size: 1.125rem;
   }
 }
+
+/* ========== DEBUG ========== */
+.debugPanel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.85);
+  color: #0f0;
+  font-family: monospace;
+  font-size: 10px;
+  padding: 8px;
+  z-index: 9999;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+
+.debugLine {
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+}
 </style>

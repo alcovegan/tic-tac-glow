@@ -82,6 +82,7 @@ onUnmounted(() => {
       :winning-line="winningLine"
       :cell-size="cellSize"
       :gap="gap"
+      :padding="8"
     />
   </div>
 </template>
