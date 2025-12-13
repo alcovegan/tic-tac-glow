@@ -6,7 +6,8 @@ set -e
 # ===========================================
 #
 # Использование:
-#   ./deploy.sh          - быстрый деплой кода (rsync)
+#   ./deploy.sh          - быстрый деплой кода (rsync + pm2 restart)
+#   ./deploy.sh lite     - лёгкий деплой (только rsync + reload)
 #   ./deploy.sh code     - деплой через Ansible (build + pm2)
 #   ./deploy.sh full     - полный деплой (включая nginx, ssl)
 #   ./deploy.sh nginx    - только nginx конфиг
@@ -130,6 +131,40 @@ EOF"
 }
 
 # ===========================================
+# Lite Deploy (только код, без пересоздания PM2)
+# ===========================================
+lite_deploy() {
+    log_header "LITE DEPLOY (rsync + reload)"
+
+    log_step "Building Nuxt app..."
+    cd "$PROJECT_DIR"
+    npm run build
+    log_success "Nuxt built"
+
+    log_step "Syncing .output..."
+    rsync -avz --delete \
+        "$PROJECT_DIR/.output/" "$SERVER:$REMOTE_DIR/.output/"
+    log_success ".output synced"
+
+    log_step "Reloading PM2..."
+    ssh $SERVER "pm2 reload $APP_NAME"
+    log_success "PM2 reloaded"
+
+    log_step "Health check..."
+    sleep 2
+    HEALTH=$(ssh $SERVER "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:$APP_PORT")
+    if [ "$HEALTH" = "200" ]; then
+        log_success "Health check passed (HTTP $HEALTH)"
+    else
+        log_error "Health check failed (HTTP $HEALTH)"
+        echo "Check logs: ssh $SERVER 'pm2 logs $APP_NAME'"
+    fi
+
+    log_header "LITE DEPLOY COMPLETE"
+    echo -e "Visit: ${GREEN}https://ttt.devisfun.ru${NC}"
+}
+
+# ===========================================
 # Ansible Deploy
 # ===========================================
 ansible_deploy() {
@@ -152,6 +187,9 @@ case "$MODE" in
     quick|"")
         quick_deploy
         ;;
+    lite)
+        lite_deploy
+        ;;
     code)
         ansible_deploy "code"
         ;;
@@ -168,7 +206,8 @@ case "$MODE" in
         echo "Usage: $0 [MODE]"
         echo ""
         echo "Modes:"
-        echo "  quick     Quick deploy via rsync (default)"
+        echo "  quick     Quick deploy via rsync + PM2 restart (default)"
+        echo "  lite      Lite deploy: rsync + PM2 reload (fastest)"
         echo "  code      Deploy code (build + pm2) via Ansible"
         echo "  nginx     Deploy only nginx config via Ansible"
         echo "  full      Full deploy (code + nginx + ssl) via Ansible"
