@@ -9,7 +9,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   cellSize: 100,
   gap: 8,
-  padding: 8 // matches --spacing-xs
+  padding: 8
 })
 
 // Calculate line coordinates based on winning line indices
@@ -44,9 +44,10 @@ const lineCoordinates = computed(() => {
   }
 })
 
-// Generate unique ID for gradient
-const gradientId = `winning-gradient-${Math.random().toString(36).slice(2, 9)}`
-const glowId = `winning-glow-${Math.random().toString(36).slice(2, 9)}`
+// Use Nuxt's useId for SSR-safe unique ID
+const uniqueId = useId()
+const gradientId = `win-grad-${uniqueId}`
+const glowId = `win-glow-${uniqueId}`
 </script>
 
 <template>
@@ -67,9 +68,8 @@ const glowId = `winning-glow-${Math.random().toString(36).slice(2, 9)}`
 
       <!-- Glow filter -->
       <filter :id="glowId" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
         <feMerge>
-          <feMergeNode in="blur" />
           <feMergeNode in="blur" />
           <feMergeNode in="SourceGraphic" />
         </feMerge>
@@ -84,7 +84,7 @@ const glowId = `winning-glow-${Math.random().toString(36).slice(2, 9)}`
       :x2="lineCoordinates.x2"
       :y2="lineCoordinates.y2"
       stroke="var(--win)"
-      stroke-width="12"
+      stroke-width="14"
       stroke-linecap="round"
       :filter="`url(#${glowId})`"
     />
@@ -106,14 +106,14 @@ const glowId = `winning-glow-${Math.random().toString(36).slice(2, 9)}`
       :class="$style.sparkle"
       :cx="lineCoordinates.x1"
       :cy="lineCoordinates.y1"
-      r="8"
+      r="10"
       fill="var(--win)"
     />
     <circle
       :class="[$style.sparkle, $style.sparkleEnd]"
       :cx="lineCoordinates.x2"
       :cy="lineCoordinates.y2"
-      r="8"
+      r="10"
       fill="var(--win)"
     />
   </svg>
@@ -126,46 +126,35 @@ const glowId = `winning-glow-${Math.random().toString(36).slice(2, 9)}`
   left: 0;
   pointer-events: none;
   z-index: 10;
+  overflow: visible;
 }
 
 .glowLine {
-  opacity: 0;
+  opacity: 0.5;
   stroke-dasharray: 500;
   stroke-dashoffset: 500;
-  animation: 
-    drawLine 400ms var(--ease-out) forwards,
-    pulseGlow 1.5s ease-in-out 400ms infinite;
+  animation: drawLine 500ms var(--ease-out) forwards;
 }
 
 .line {
   stroke-dasharray: 500;
   stroke-dashoffset: 500;
-  animation: drawLine 400ms var(--ease-out) forwards;
+  animation: drawLine 500ms var(--ease-out) forwards;
 }
 
 .sparkle {
   opacity: 0;
   transform-origin: center;
-  animation: sparkleIn 300ms var(--ease-out) 200ms forwards;
+  animation: sparkleIn 400ms var(--ease-out) 300ms forwards;
 }
 
 .sparkleEnd {
-  animation-delay: 350ms;
+  animation-delay: 400ms;
 }
 
 @keyframes drawLine {
   to {
     stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.8;
   }
 }
 
@@ -174,12 +163,12 @@ const glowId = `winning-glow-${Math.random().toString(36).slice(2, 9)}`
     opacity: 0;
     transform: scale(0);
   }
-  50% {
+  60% {
     opacity: 1;
-    transform: scale(1.5);
+    transform: scale(1.4);
   }
   100% {
-    opacity: 0.8;
+    opacity: 0.9;
     transform: scale(1);
   }
 }
@@ -188,18 +177,15 @@ const glowId = `winning-glow-${Math.random().toString(36).slice(2, 9)}`
 @media (prefers-reduced-motion: reduce) {
   .line,
   .glowLine {
-    animation: simpleFadeIn 200ms ease-out forwards;
     stroke-dasharray: none;
     stroke-dashoffset: 0;
+    animation: none;
+    opacity: 0.8;
   }
 
   .sparkle {
-    animation: simpleFadeIn 200ms ease-out forwards;
-  }
-
-  @keyframes simpleFadeIn {
-    from { opacity: 0; }
-    to { opacity: 0.8; }
+    animation: none;
+    opacity: 0.9;
   }
 }
 </style>

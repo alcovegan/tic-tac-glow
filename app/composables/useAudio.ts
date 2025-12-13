@@ -114,8 +114,6 @@ export const useAudio = () => {
     isMuted: readonly(isMuted),
     isInitialized: readonly(isInitialized),
     musicVolume,
-    sfxVolume,
-    // DEBUG
-    debugLog: readonly(debugLog)
+    sfxVolume
   }
 }
