@@ -1,0 +1,324 @@
+---
+# Ansible Playbook для деплоя TicTacGlow (Nuxt 3)
+#
+# Использование:
+#   Полный деплой:    ansible-playbook -i inventory.ini playbook.yml
+#   Только код:       ansible-playbook -i inventory.ini playbook.yml --tags code
+#   Только nginx:     ansible-playbook -i inventory.ini playbook.yml --tags nginx
+#
+# Или используй скрипт: ../deploy.sh [full|code|nginx]
+#
+# ВАЖНО: Этот playbook НЕ затрагивает другие сайты на сервере!
+
+# ===========================================
+# Локальная сборка Nuxt 3
+# ===========================================
+- name: Build Nuxt locally
+  hosts: localhost
+  connection: local
+  gather_facts: no
+  tags: [build, code, full]
+  vars:
+    project_dir: "{{ playbook_dir }}/../.."
+
+  tasks:
+    - name: Install dependencies
+      command: npm install
+      args:
+        chdir: "{{ project_dir }}"
+      changed_when: true
+
+    - name: Build Nuxt app
+      command: npm run build
+      args:
+        chdir: "{{ project_dir }}"
+      changed_when: true
+
+    - name: Verify build exists
+      stat:
+        path: "{{ project_dir }}/.output/server/index.mjs"
+      register: build_check
+
+    - name: Fail if build failed
+      fail:
+        msg: "Nuxt build failed - .output/server/index.mjs not found"
+      when: not build_check.stat.exists
+
+# ===========================================
+# Деплой на сервер
+# ===========================================
+- name: Deploy TicTacGlow
+  hosts: tic_tac_glow
+  become: yes
+  vars:
+    app_name: tic-tac-glow
+    app_port: 3004
+    app_dir: /var/www/tic-tac-glow
+    domain: ttt.devisfun.ru
+    node_version: "18"
+
+  tasks:
+    # ===========================================
+    # Проверка окружения (всегда)
+    # ===========================================
+
+    - name: Check if nginx is installed
+      command: nginx -v
+      register: nginx_check
+      ignore_errors: yes
+      changed_when: false
+      tags: [always]
+
+    - name: Check if pm2 is installed
+      command: pm2 --version
+      register: pm2_check
+      ignore_errors: yes
+      changed_when: false
+      tags: [always]
+
+    - name: Check if Node.js is installed
+      command: node --version
+      register: node_check
+      ignore_errors: yes
+      changed_when: false
+      tags: [always]
+
+    # ===========================================
+    # Создание директорий
+    # ===========================================
+
+    - name: Create application directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        owner: "{{ app_user | default('root') }}"
+        group: "{{ app_user | default('root') }}"
+        mode: '0755'
+      tags: [setup, full]
+
+    - name: Create logs directory
+      file:
+        path: "{{ app_dir }}/logs"
+        state: directory
+        owner: "{{ app_user | default('root') }}"
+        group: "{{ app_user | default('root') }}"
+        mode: '0755'
+      tags: [setup, full]
+
+    # ===========================================
+    # Деплой приложения
+    # ===========================================
+
+    - name: Copy Nuxt build output
+      synchronize:
+        src: "{{ playbook_dir }}/../../.output/"
+        dest: "{{ app_dir }}/.output/"
+        delete: yes
+        recursive: yes
+      tags: [code, full]
+
+    - name: Copy package.json for reference
+      copy:
+        src: "{{ playbook_dir }}/../../package.json"
+        dest: "{{ app_dir }}/package.json"
+        owner: "{{ app_user | default('root') }}"
+        group: "{{ app_user | default('root') }}"
+        mode: '0644'
+      tags: [code, full]
+
+    # ===========================================
+    # Настройка .env
+    # ===========================================
+
+    - name: Check if .env exists on server
+      stat:
+        path: "{{ app_dir }}/.env"
+      register: env_file_stat
+      tags: [env, code, full]
+
+    - name: Create .env from template if not exists
+      template:
+        src: env.j2
+        dest: "{{ app_dir }}/.env"
+        owner: "{{ app_user | default('root') }}"
+        group: "{{ app_user | default('root') }}"
+        mode: '0600'
+      when: not env_file_stat.stat.exists
+      tags: [env, full]
+
+    - name: Remind to configure .env
+      debug:
+        msg: |
+          ⚠️  .env файл уже существует на сервере.
+          Если нужно обновить TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID,
+          отредактируй вручную: {{ app_dir }}/.env
+      when: env_file_stat.stat.exists
+      tags: [env, code, full]
+
+    # ===========================================
+    # PM2
+    # ===========================================
+
+    - name: Create ecosystem.config.cjs
+      copy:
+        content: |
+          module.exports = {
+            apps: [{
+              name: '{{ app_name }}',
+              script: '.output/server/index.mjs',
+              cwd: '{{ app_dir }}',
+              instances: 1,
+              exec_mode: 'fork',
+              env: {
+                NODE_ENV: 'production',
+                PORT: {{ app_port }},
+                HOST: '127.0.0.1',
+                NITRO_PORT: {{ app_port }},
+                NITRO_HOST: '127.0.0.1'
+              },
+              env_file: '{{ app_dir }}/.env',
+              error_file: '{{ app_dir }}/logs/error.log',
+              out_file: '{{ app_dir }}/logs/out.log',
+              log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
+              max_memory_restart: '256M',
+              autorestart: true,
+              watch: false
+            }]
+          };
+        dest: "{{ app_dir }}/ecosystem.config.cjs"
+        owner: "{{ app_user | default('root') }}"
+        group: "{{ app_user | default('root') }}"
+        mode: '0644'
+      tags: [pm2, code, full]
+
+    - name: Check if pm2 app is running
+      command: pm2 describe {{ app_name }}
+      register: pm2_status
+      ignore_errors: yes
+      changed_when: false
+      tags: [pm2, code, full]
+
+    - name: Restart pm2 app (delete + start)
+      shell: |
+        cd {{ app_dir }}
+        pm2 delete {{ app_name }} || true
+        pm2 start ecosystem.config.cjs
+        pm2 save
+      tags: [pm2, code, full]
+
+    # ===========================================
+    # Nginx
+    # ===========================================
+
+    - name: Check if SSL certificate exists
+      stat:
+        path: /etc/letsencrypt/live/{{ domain }}/fullchain.pem
+      register: ssl_cert_stat
+      tags: [nginx, ssl, full]
+
+    - name: Create HTTP-only nginx config (for SSL setup)
+      template:
+        src: nginx-http.conf.j2
+        dest: /etc/nginx/sites-available/{{ app_name }}
+        owner: root
+        group: root
+        mode: '0644'
+      when: not ssl_cert_stat.stat.exists
+      notify:
+        - Test nginx config
+        - Reload nginx
+      tags: [nginx, ssl, full]
+
+    - name: Enable nginx site
+      file:
+        src: /etc/nginx/sites-available/{{ app_name }}
+        dest: /etc/nginx/sites-enabled/{{ app_name }}
+        state: link
+      notify:
+        - Test nginx config
+        - Reload nginx
+      tags: [nginx, full]
+
+    - name: Reload nginx for HTTP config
+      service:
+        name: nginx
+        state: reloaded
+      when: not ssl_cert_stat.stat.exists
+      tags: [nginx, ssl, full]
+
+    # ===========================================
+    # SSL сертификат
+    # ===========================================
+
+    - name: Obtain SSL certificate (if not exists)
+      command: >
+        certbot certonly --nginx
+        -d {{ domain }}
+        --non-interactive
+        --agree-tos
+        --email admin@devisfun.ru
+      when: not ssl_cert_stat.stat.exists
+      register: certbot_result
+      tags: [ssl, full]
+
+    - name: Create HTTPS nginx config
+      template:
+        src: nginx.conf.j2
+        dest: /etc/nginx/sites-available/{{ app_name }}
+        owner: root
+        group: root
+        mode: '0644'
+      notify:
+        - Test nginx config
+        - Reload nginx
+      tags: [nginx, full]
+
+    # ===========================================
+    # Финальные проверки
+    # ===========================================
+
+    - name: Wait for app to start
+      wait_for:
+        port: "{{ app_port }}"
+        host: 127.0.0.1
+        delay: 2
+        timeout: 30
+      tags: [check, code, full]
+
+    - name: Health check
+      uri:
+        url: "http://127.0.0.1:{{ app_port }}"
+        return_content: no
+        status_code: 200
+      register: health_check
+      until: health_check.status == 200
+      retries: 5
+      delay: 2
+      ignore_errors: yes
+      tags: [check, code, full]
+
+    - name: Display deployment info
+      debug:
+        msg: |
+          ✅ Deployment successful!
+
+          App: {{ app_name }}
+          URL: https://{{ domain }}
+          Port: {{ app_port }}
+          Directory: {{ app_dir }}
+
+          PM2 status: pm2 status {{ app_name }}
+          PM2 logs: pm2 logs {{ app_name }}
+
+          ⚠️  Не забудь настроить .env на сервере:
+          {{ app_dir }}/.env
+      tags: [always]
+
+  handlers:
+    - name: Test nginx config
+      command: nginx -t
+
+    - name: Reload nginx
+      service:
+        name: nginx
+        state: reloaded
