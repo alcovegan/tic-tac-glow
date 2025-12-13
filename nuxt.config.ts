@@ -21,8 +21,7 @@ export default defineNuxtConfig({
     lazy: true,
     langDir: 'locales',
     strategy: 'no_prefix',
-    detectBrowserLanguage: false, // Always use Russian by default
-    vueI18n: './i18n.config.ts'
+    detectBrowserLanguage: false
   },
 
   css: [

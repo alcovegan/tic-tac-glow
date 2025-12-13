@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Difficulty } from '~/utils/game/types'
 
-const { t, locale, locales } = useI18n()
+const { t, locale, setLocale: i18nSetLocale } = useI18n()
 const { difficulty, setDifficulty } = useGame()
 const { currentTheme, setTheme } = useTheme()
 const { isMuted, toggleMute } = useAudio()
@@ -22,19 +22,19 @@ const languages = [
   { code: 'en', label: '🇬🇧', name: 'EN' }
 ]
 
-const setLocale = (code: string) => {
-  locale.value = code
+const changeLocale = async (code: string) => {
+  await i18nSetLocale(code)
   if (import.meta.client) {
     localStorage.setItem('tic-tac-glow-locale', code)
   }
 }
 
 // Restore saved locale on mount
-onMounted(() => {
+onMounted(async () => {
   if (import.meta.client) {
     const saved = localStorage.getItem('tic-tac-glow-locale')
-    if (saved && (saved === 'ru' || saved === 'en')) {
-      locale.value = saved
+    if (saved && (saved === 'ru' || saved === 'en') && saved !== locale.value) {
+      await i18nSetLocale(saved)
     }
   }
 })
@@ -87,7 +87,7 @@ onMounted(() => {
           :key="lang.code"
           :class="[$style.option, $style.langOption, locale === lang.code && $style.active]"
           :aria-pressed="locale === lang.code"
-          @click="setLocale(lang.code)"
+          @click="changeLocale(lang.code)"
         >
           <span :class="$style.langFlag">{{ lang.label }}</span>
           <span :class="$style.optionLabel">{{ lang.name }}</span>
