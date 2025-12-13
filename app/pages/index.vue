@@ -85,8 +85,6 @@ useHead({
         <button :class="$style.startButton" @click="startGame">
           🎮 Начать игру
         </button>
-
-        <UISettingsToggle />
       </div>
     </template>
 
@@ -125,6 +123,9 @@ useHead({
 
     <!-- Confetti effect -->
     <EffectsConfetti :trigger="triggerConfetti" />
+
+    <!-- Settings FAB -->
+    <UISettingsToggle />
   </div>
 </template>
 

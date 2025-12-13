@@ -30,14 +30,13 @@ onUnmounted(() => {
 <template>
   <div ref="containerRef" :class="$style.container">
     <button
-      :class="$style.toggleButton"
+      :class="[$style.toggleButton, isOpen && $style.active]"
       :aria-expanded="isOpen"
       aria-controls="settings-panel"
+      aria-label="Настройки"
       @click="toggle"
     >
       <span :class="$style.icon">⚙️</span>
-      <span :class="$style.label">Настройки</span>
-      <span :class="[$style.chevron, isOpen && $style.open]">▼</span>
     </button>
     
     <Transition name="settings">
@@ -50,29 +49,33 @@ onUnmounted(() => {
 
 <style module>
 .container {
-  position: relative;
+  position: fixed;
+  bottom: var(--spacing-l);
+  right: var(--spacing-l);
+  z-index: 100;
 }
 
 .toggleButton {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
-  padding: var(--spacing-s) var(--spacing-m);
+  justify-content: center;
+  width: 56px;
+  height: 56px;
   background-color: var(--surface);
-  border: 2px solid var(--grid);
-  border-radius: var(--radius-m);
+  border: none;
+  border-radius: 50%;
   cursor: pointer;
-  font-family: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text);
+  box-shadow: var(--shadow-m);
   transition: all 0.2s var(--ease-standard);
-  min-height: 48px;
 }
 
 .toggleButton:hover {
-  border-color: var(--primary);
-  background-color: var(--cellHover);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-l);
+}
+
+.toggleButton.active {
+  background-color: var(--primary);
 }
 
 .toggleButton:focus-visible {
@@ -81,37 +84,44 @@ onUnmounted(() => {
 }
 
 .icon {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
+  transition: transform 0.3s var(--ease-standard);
 }
 
-.label {
-  flex: 1;
-}
-
-.chevron {
-  font-size: 0.625rem;
-  transition: transform 0.2s var(--ease-standard);
-}
-
-.chevron.open {
-  transform: rotate(180deg);
+.toggleButton:hover .icon,
+.toggleButton.active .icon {
+  transform: rotate(45deg);
 }
 
 .dropdown {
   position: absolute;
-  top: calc(100% + var(--spacing-xs));
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: calc(100% + var(--spacing-s));
+  right: 0;
   z-index: 100;
 }
 
 /* Responsive */
 @media (max-width: 480px) {
+  .container {
+    bottom: var(--spacing-m);
+    right: var(--spacing-m);
+  }
+  
+  .toggleButton {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .icon {
+    font-size: 1.25rem;
+  }
+  
   .dropdown {
-    left: 0;
-    right: 0;
-    transform: none;
-    width: 100%;
+    position: fixed;
+    bottom: calc(48px + var(--spacing-m) + var(--spacing-s));
+    right: var(--spacing-m);
+    left: var(--spacing-m);
+    max-width: none;
   }
 }
 </style>
@@ -129,46 +139,22 @@ onUnmounted(() => {
 @keyframes settingsEnter {
   from {
     opacity: 0;
-    transform: translateX(-50%) translateY(-8px);
+    transform: translateY(8px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes settingsExit {
   from {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0) scale(1);
   }
   to {
     opacity: 0;
-    transform: translateX(-50%) translateY(-8px);
-  }
-}
-
-@media (max-width: 480px) {
-  @keyframes settingsEnter {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  @keyframes settingsExit {
-    from {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
+    transform: translateY(8px) scale(0.95);
   }
 }
 </style>

@@ -43,7 +43,7 @@ export const useGame = () => {
     if (toastTimeout) {
       clearTimeout(toastTimeout)
     }
-    
+
     toastMessage.value = message
     showToast.value = true
 
