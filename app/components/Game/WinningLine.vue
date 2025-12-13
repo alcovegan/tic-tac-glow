@@ -43,11 +43,6 @@ const lineCoordinates = computed(() => {
     height: totalSize
   }
 })
-
-// Use Nuxt's useId for SSR-safe unique ID
-const uniqueId = useId()
-const gradientId = `win-grad-${uniqueId}`
-const glowId = `win-glow-${uniqueId}`
 </script>
 
 <template>
@@ -58,24 +53,6 @@ const glowId = `win-glow-${uniqueId}`
     :height="lineCoordinates.height"
     :viewBox="`0 0 ${lineCoordinates.width} ${lineCoordinates.height}`"
   >
-    <defs>
-      <!-- Gradient for line -->
-      <linearGradient :id="gradientId" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="var(--primary)" />
-        <stop offset="50%" stop-color="var(--win)" />
-        <stop offset="100%" stop-color="var(--secondary)" />
-      </linearGradient>
-
-      <!-- Glow filter -->
-      <filter :id="glowId" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
-        <feMerge>
-          <feMergeNode in="blur" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
-    </defs>
-
     <!-- Glow layer (behind) -->
     <line
       :class="$style.glowLine"
@@ -83,22 +60,15 @@ const glowId = `win-glow-${uniqueId}`
       :y1="lineCoordinates.y1"
       :x2="lineCoordinates.x2"
       :y2="lineCoordinates.y2"
-      stroke="var(--win)"
-      stroke-width="14"
-      stroke-linecap="round"
-      :filter="`url(#${glowId})`"
     />
 
-    <!-- Main gradient line -->
+    <!-- Main line -->
     <line
       :class="$style.line"
       :x1="lineCoordinates.x1"
       :y1="lineCoordinates.y1"
       :x2="lineCoordinates.x2"
       :y2="lineCoordinates.y2"
-      :stroke="`url(#${gradientId})`"
-      stroke-width="6"
-      stroke-linecap="round"
     />
 
     <!-- Sparkle dots at ends -->
@@ -106,15 +76,13 @@ const glowId = `win-glow-${uniqueId}`
       :class="$style.sparkle"
       :cx="lineCoordinates.x1"
       :cy="lineCoordinates.y1"
-      r="10"
-      fill="var(--win)"
+      r="12"
     />
     <circle
       :class="[$style.sparkle, $style.sparkleEnd]"
       :cx="lineCoordinates.x2"
       :cy="lineCoordinates.y2"
-      r="10"
-      fill="var(--win)"
+      r="12"
     />
   </svg>
 </template>
@@ -130,21 +98,28 @@ const glowId = `win-glow-${uniqueId}`
 }
 
 .glowLine {
-  opacity: 0.5;
+  stroke: var(--win);
+  stroke-width: 20;
+  stroke-linecap: round;
+  opacity: 0.4;
+  filter: blur(8px);
   stroke-dasharray: 500;
   stroke-dashoffset: 500;
   animation: drawLine 500ms var(--ease-out) forwards;
 }
 
 .line {
+  stroke: var(--win);
+  stroke-width: 8;
+  stroke-linecap: round;
   stroke-dasharray: 500;
   stroke-dashoffset: 500;
   animation: drawLine 500ms var(--ease-out) forwards;
 }
 
 .sparkle {
+  fill: var(--win);
   opacity: 0;
-  transform-origin: center;
   animation: sparkleIn 400ms var(--ease-out) 300ms forwards;
 }
 
@@ -161,15 +136,15 @@ const glowId = `win-glow-${uniqueId}`
 @keyframes sparkleIn {
   0% {
     opacity: 0;
-    transform: scale(0);
+    r: 0;
   }
   60% {
     opacity: 1;
-    transform: scale(1.4);
+    r: 16;
   }
   100% {
     opacity: 0.9;
-    transform: scale(1);
+    r: 12;
   }
 }
 
@@ -180,7 +155,6 @@ const glowId = `win-glow-${uniqueId}`
     stroke-dasharray: none;
     stroke-dashoffset: 0;
     animation: none;
-    opacity: 0.8;
   }
 
   .sparkle {
