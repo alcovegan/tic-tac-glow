@@ -12,13 +12,13 @@
   --focus: #A7C7B5;
   --win: #FFD27A;
   --lose: #9CA3AF;
-  
+
   /* Derived colors */
   --primary-dark: #E8A0AD;
   --secondary-dark: #8FB3A0;
   --surface-elevated: #FFFFFF;
   --backdrop: rgba(31, 41, 55, 0.4);
-  
+
   /* Button text - dark on light buttons */
   --button-text: #1F2937;
 }

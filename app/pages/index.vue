@@ -181,7 +181,7 @@ useHead({
   font-size: 1.25rem;
   font-weight: 600;
   font-family: inherit;
-  color: var(--text);
+  color: var(--button-text, #FFFFFF);
   background-color: var(--primary);
   border: none;
   border-radius: var(--radius-l);
