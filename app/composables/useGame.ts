@@ -1,0 +1,132 @@
+import type { GameState } from '~/utils/game/types'
+import { checkWinner, checkDraw, createEmptyBoard } from '~/utils/game/gameLogic'
+import { getBestMove } from '~/utils/game/minimax'
+import { generatePromoCode } from '~/utils/promo/generatePromo'
+
+export const useGame = () => {
+  const state = ref<GameState>({
+    board: createEmptyBoard(),
+    currentPlayer: 'X',
+    gameStatus: 'playing',
+    winner: null,
+    winningLine: null,
+    promoCode: null,
+    isComputerThinking: false
+  })
+
+  // Toast state
+  const showToast = ref(false)
+  const toastMessage = ref('')
+
+  // Modal state
+  const showModal = ref(false)
+
+  const displayToast = (message: string, duration = 1200) => {
+    toastMessage.value = message
+    showToast.value = true
+    
+    setTimeout(() => {
+      showToast.value = false
+    }, duration)
+  }
+
+  const sendTelegramMessage = async (event: 'win' | 'lose', promoCode?: string) => {
+    try {
+      await $fetch('/api/telegram', {
+        method: 'POST',
+        body: {
+          event,
+          promoCode
+        }
+      })
+    } catch (error) {
+      console.error('Failed to send telegram message:', error)
+    }
+  }
+
+  const handleCellClick = async (index: number) => {
+    // Guards
+    if (state.value.board[index]) return
+    if (state.value.isComputerThinking) return
+    if (state.value.gameStatus !== 'playing') return
+
+    // Player move
+    state.value.board[index] = 'X'
+
+    // Check for player win
+    const playerResult = checkWinner(state.value.board)
+    if (playerResult.winner === 'X') {
+      state.value.gameStatus = 'win'
+      state.value.winner = 'X'
+      state.value.winningLine = playerResult.winningLine
+      state.value.promoCode = generatePromoCode()
+      showModal.value = true
+      await sendTelegramMessage('win', state.value.promoCode)
+      return
+    }
+
+    // Check for draw
+    if (checkDraw(state.value.board)) {
+      state.value.gameStatus = 'draw'
+      showModal.value = true
+      return
+    }
+
+    // Computer's turn
+    state.value.isComputerThinking = true
+    state.value.currentPlayer = 'O'
+
+    // Random delay for natural feel (220-380ms)
+    const delay = Math.random() * 160 + 220
+
+    setTimeout(async () => {
+      const bestMove = getBestMove(state.value.board)
+      state.value.board[bestMove] = 'O'
+
+      // Check for computer win
+      const computerResult = checkWinner(state.value.board)
+      if (computerResult.winner === 'O') {
+        state.value.gameStatus = 'lose'
+        state.value.winner = 'O'
+        state.value.winningLine = computerResult.winningLine
+        showModal.value = true
+        await sendTelegramMessage('lose')
+      } else if (checkDraw(state.value.board)) {
+        state.value.gameStatus = 'draw'
+        showModal.value = true
+      }
+
+      state.value.isComputerThinking = false
+      state.value.currentPlayer = 'X'
+    }, delay)
+  }
+
+  const resetGame = () => {
+    state.value = {
+      board: createEmptyBoard(),
+      currentPlayer: 'X',
+      gameStatus: 'playing',
+      winner: null,
+      winningLine: null,
+      promoCode: null,
+      isComputerThinking: false
+    }
+    showModal.value = false
+  }
+
+  const closeModal = () => {
+    showModal.value = false
+  }
+
+  return {
+    state: readonly(state),
+    showToast: readonly(showToast),
+    toastMessage: readonly(toastMessage),
+    showModal: readonly(showModal),
+    handleCellClick,
+    resetGame,
+    closeModal,
+    displayToast
+  }
+}
+
