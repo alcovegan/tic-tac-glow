@@ -75,7 +75,7 @@ onUnmounted(() => {
         @click="handleCellClick"
       />
     </div>
-    
+
     <!-- Winning line overlay -->
     <GameWinningLine
       v-if="winningLine"

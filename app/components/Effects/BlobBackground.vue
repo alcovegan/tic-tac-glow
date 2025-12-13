@@ -6,10 +6,10 @@ const { prefersReducedMotion } = useReducedMotion()
   <div class="blob-container" :class="{ reduced: prefersReducedMotion }" aria-hidden="true">
     <!-- Primary blob -->
     <div class="blob blob1" />
-    
+
     <!-- Secondary blob -->
     <div class="blob blob2" />
-    
+
     <!-- Accent blob -->
     <div class="blob blob3" />
   </div>
@@ -48,13 +48,13 @@ const { prefersReducedMotion } = useReducedMotion()
   animation: blobMove1 25s ease-in-out infinite;
 }
 
-/* Secondary blob - green/teal */
+/* Secondary blob - green/teal - left bottom */
 .blob2 {
   width: 250px;
   height: 250px;
   background-color: var(--secondary);
   bottom: -80px;
-  right: -60px;
+  left: -60px;
   animation: blobMove2 30s ease-in-out infinite;
 }
 
@@ -94,15 +94,15 @@ const { prefersReducedMotion } = useReducedMotion()
     border-radius: 40% 60% 50% 50% / 60% 40% 60% 40%;
   }
   25% {
-    transform: translate(-40px, -30px) scale(1.03);
+    transform: translate(40px, -30px) scale(1.03);
     border-radius: 50% 50% 60% 40% / 50% 60% 40% 50%;
   }
   50% {
-    transform: translate(-20px, -50px) scale(0.97);
+    transform: translate(20px, -50px) scale(0.97);
     border-radius: 60% 40% 40% 60% / 40% 50% 60% 50%;
   }
   75% {
-    transform: translate(-50px, -20px) scale(1.01);
+    transform: translate(50px, -20px) scale(1.01);
     border-radius: 45% 55% 55% 45% / 55% 45% 55% 45%;
   }
 }
@@ -133,7 +133,7 @@ const { prefersReducedMotion } = useReducedMotion()
 @media (min-width: 768px) {
   .blob { opacity: 0.3; }
   .blob1 { width: 400px; height: 400px; top: -100px; left: -100px; }
-  .blob2 { width: 500px; height: 500px; bottom: -150px; right: -120px; }
+  .blob2 { width: 500px; height: 500px; bottom: -150px; left: -120px; }
   .blob3 { width: 300px; height: 300px; }
 }
 

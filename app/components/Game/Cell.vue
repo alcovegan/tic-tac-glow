@@ -130,7 +130,7 @@ const ariaLabel = computed(() => {
     width: 80px;
     height: 80px;
   }
-  
+
   .symbol {
     font-size: 2.5rem;
   }
@@ -141,7 +141,7 @@ const ariaLabel = computed(() => {
     width: 70px;
     height: 70px;
   }
-  
+
   .symbol {
     font-size: 2rem;
   }
