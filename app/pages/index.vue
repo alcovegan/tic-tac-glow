@@ -77,7 +77,7 @@ useHead({
 
     <!-- Main game area -->
     <main :class="$style.main">
-      <GameGameStatus
+      <GameStatus
         :status="state.gameStatus"
         :is-computer-thinking="state.isComputerThinking"
       />
@@ -131,7 +131,8 @@ useHead({
   flex-direction: column;
   align-items: center;
   padding: var(--spacing-m);
-  background-color: var(--bg);
+  position: relative;
+  z-index: 1;
 }
 
 .header {

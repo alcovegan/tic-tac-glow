@@ -29,3 +29,6 @@ Thumbs.db
 # Testing
 coverage
 *.lcov
+
+# Playwright MCP
+.playwright-mcp/
