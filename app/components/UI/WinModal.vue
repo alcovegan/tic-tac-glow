@@ -16,6 +16,7 @@ const emit = defineEmits<{
 }>()
 
 const { displayToast } = useGame()
+const { playSound } = useAudio()
 
 // Prevent double-click
 const isCopying = ref(false)
@@ -24,6 +25,7 @@ const handleCopy = async () => {
   if (props.promoCode && !isCopying.value) {
     isCopying.value = true
     await copyToClipboard(props.promoCode)
+    playSound('tap')
     displayToast(t('modal.copied'))
 
     // Reset after a short delay

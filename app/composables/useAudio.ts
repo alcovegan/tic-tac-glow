@@ -15,7 +15,8 @@ export const useAudio = () => {
   const isMuted = useState('audioMuted', () => false)
   const isPreloaded = useState('audioPreloaded', () => false)
   const isInitialized = useState('audioInitialized', () => false)
-  const currentTrackIndex = useState('currentTrackIndex', () => -1)
+  const currentTrackIndex
+   = useState('currentTrackIndex', () => -1)
 
   const musicVolume = ref(0.3)
   const sfxVolume = ref(0.6)
@@ -46,6 +47,11 @@ export const useAudio = () => {
     }))
     sounds.value.set('draw', new Howl({
       src: ['/sounds/draw.mp3'],
+      volume: sfxVolume.value,
+      preload: true
+    }))
+    sounds.value.set('tap', new Howl({
+      src: ['/sounds/tap.mp3'],
       volume: sfxVolume.value,
       preload: true
     }))
