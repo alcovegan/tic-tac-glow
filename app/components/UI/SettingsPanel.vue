@@ -28,16 +28,6 @@ const changeLocale = async (code: string) => {
     localStorage.setItem('tic-tac-glow-locale', code)
   }
 }
-
-// Restore saved locale on mount
-onMounted(async () => {
-  if (import.meta.client) {
-    const saved = localStorage.getItem('tic-tac-glow-locale')
-    if (saved && (saved === 'ru' || saved === 'en') && saved !== locale.value) {
-      await i18nSetLocale(saved)
-    }
-  }
-})
 </script>
 
 <template>
