@@ -21,6 +21,7 @@ export default defineNuxtConfig({
     lazy: true,
     langDir: 'locales',
     strategy: 'no_prefix',
+    // Disable browser language detection - use only cookie
     detectBrowserLanguage: false
   },
 

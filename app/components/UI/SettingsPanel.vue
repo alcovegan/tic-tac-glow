@@ -6,6 +6,12 @@ const { difficulty, setDifficulty } = useGame()
 const { currentTheme, setTheme } = useTheme()
 const { isMuted, toggleMute } = useAudio()
 
+// Cookie for i18n persistence (same key as detectBrowserLanguage.cookieKey)
+const localeCookie = useCookie('i18n_locale', {
+  maxAge: 60 * 60 * 24 * 365, // 1 year
+  path: '/'
+})
+
 const difficulties: { value: Difficulty; icon: string }[] = [
   { value: 'easy', icon: '🌸' },
   { value: 'hard', icon: '🔥' }
@@ -24,9 +30,8 @@ const languages = [
 
 const changeLocale = async (code: string) => {
   await i18nSetLocale(code)
-  if (import.meta.client) {
-    localStorage.setItem('tic-tac-glow-locale', code)
-  }
+  // Explicitly save to cookie for SSR
+  localeCookie.value = code
 }
 </script>
 
