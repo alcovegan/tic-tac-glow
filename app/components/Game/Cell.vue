@@ -52,16 +52,18 @@ const ariaLabel = computed(() => {
     @click="handleClick"
     @keydown="handleKeydown"
   >
-    <span
-      v-if="value"
-      :class="[
-        $style.symbol,
-        value === 'X' ? $style.x : $style.o,
-        'symbol-appear'
-      ]"
-    >
-      {{ value }}
-    </span>
+    <Transition name="symbol" appear>
+      <span
+        v-if="value"
+        :key="value"
+        :class="[
+          $style.symbol,
+          value === 'X' ? $style.x : $style.o
+        ]"
+      >
+        {{ value }}
+      </span>
+    </Transition>
   </div>
 </template>
 
@@ -144,6 +146,43 @@ const ariaLabel = computed(() => {
 
   .symbol {
     font-size: 2rem;
+  }
+}
+</style>
+
+<style>
+/* Symbol appear animation */
+.symbol-enter-active {
+  animation: symbolPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes symbolPop {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-20deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(5deg);
+  }
+  75% {
+    transform: scale(0.9) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .symbol-enter-active {
+    animation: symbolFade 0.15s ease-out forwards;
+  }
+  
+  @keyframes symbolFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
 </style>

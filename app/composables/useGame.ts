@@ -112,8 +112,8 @@ export const useGame = () => {
     state.value.isComputerThinking = true
     state.value.currentPlayer = 'O'
 
-    // Random delay for natural feel (220-380ms)
-    const delay = Math.random() * 160 + 220
+    // Random delay for natural feel (500-800ms) - gives time for player symbol animation
+    const delay = Math.random() * 300 + 500
 
     setTimeout(async () => {
       const computerMove = getComputerMove(state.value.board)
