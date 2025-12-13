@@ -84,8 +84,11 @@ const ariaLabel = computed(() => {
   user-select: none;
 }
 
-.cell:not(.filled):not(.disabled):hover {
-  background-color: var(--cellHover);
+/* Hover only on devices with mouse (not touch) */
+@media (hover: hover) {
+  .cell:not(.filled):not(.disabled):hover {
+    background-color: var(--cellHover);
+  }
 }
 
 .cell:not(.filled):not(.disabled):active {
