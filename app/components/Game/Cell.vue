@@ -75,8 +75,10 @@ const ariaLabel = computed(() => {
   background-color: var(--surface);
   border-radius: var(--radius-m);
   cursor: pointer;
-  transition: background-color var(--t-s) var(--ease-standard),
-              transform var(--t-xs) var(--ease-standard);
+  /* Smooth theme transition (400ms) + hover/press (150ms/100ms) */
+  transition: background-color 0.4s var(--ease-standard),
+              transform var(--t-xs) var(--ease-standard),
+              box-shadow 0.4s var(--ease-standard);
   user-select: none;
 }
 
@@ -110,6 +112,8 @@ const ariaLabel = computed(() => {
   font-size: 3rem;
   font-weight: 700;
   line-height: 1;
+  /* Smooth color transition on theme change */
+  transition: color 0.4s var(--ease-standard);
 }
 
 .x {

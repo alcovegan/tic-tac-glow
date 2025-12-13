@@ -99,6 +99,8 @@ onUnmounted(() => {
   padding: var(--spacing-xs);
   border-radius: var(--radius-l);
   box-shadow: var(--shadow-m);
+  /* Smooth theme transition */
+  transition: background-color 0.4s ease-out, box-shadow 0.4s ease-out;
 }
 </style>
 

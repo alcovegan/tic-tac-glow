@@ -53,8 +53,9 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   color: var(--text);
-  transition: background-color var(--t-m) var(--ease-standard),
-              color var(--t-m) var(--ease-standard);
+  /* Smooth theme transition - 400ms for premium feel */
+  transition: background-color 0.4s ease-out,
+              color 0.4s ease-out;
 }
 
 /* Focus visible */
