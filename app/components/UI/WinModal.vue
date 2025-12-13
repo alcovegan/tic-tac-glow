@@ -82,7 +82,7 @@ const subtitle = computed(() => {
         :class="$style.playAgainButton"
         @click="handlePlayAgain"
       >
-        🎮 Сыграть ещё раз
+        ✨ Сыграть ещё раз ✨
       </UIButton>
     </div>
   </UIModal>

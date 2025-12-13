@@ -13,19 +13,19 @@
       <stop offset="100%" stop-color="#A7C7B5"/>
     </linearGradient>
   </defs>
-  
+
   <!-- Background circle with gradient -->
   <circle cx="256" cy="256" r="240" fill="url(#bg-gradient)"/>
-  
+
   <!-- X symbol (top-left) -->
   <g transform="translate(100, 100)">
     <line x1="20" y1="20" x2="100" y2="100" stroke="url(#x-gradient)" stroke-width="24" stroke-linecap="round"/>
     <line x1="100" y1="20" x2="20" y2="100" stroke="url(#x-gradient)" stroke-width="24" stroke-linecap="round"/>
   </g>
-  
+
   <!-- O symbol (bottom-right) -->
   <circle cx="352" cy="352" r="50" fill="none" stroke="url(#o-gradient)" stroke-width="24"/>
-  
+
   <!-- Sparkle (top-right) -->
   <circle cx="380" cy="130" r="16" fill="#FFD27A"/>
   <circle cx="380" cy="130" r="8" fill="#FFF"/>

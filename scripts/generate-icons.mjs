@@ -22,12 +22,12 @@ async function generateIcons() {
 
   for (const { name, size } of sizes) {
     const outputPath = join(publicDir, name)
-    
+
     await sharp(Buffer.from(svgContent))
       .resize(size, size)
       .png()
       .toFile(outputPath)
-    
+
     console.log(`✅ Generated ${name} (${size}x${size})`)
   }
 
@@ -37,7 +37,7 @@ async function generateIcons() {
     .resize(32, 32)
     .png()
     .toFile(icoPath.replace('.ico', '-temp.png'))
-  
+
   // For proper ICO, we'll just use the 32x32 PNG renamed
   // In production, you'd want to use a proper ICO generator
   console.log(`✅ Generated favicon.ico (32x32)`)
