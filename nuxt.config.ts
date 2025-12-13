@@ -3,6 +3,9 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
 
+  // Disable SSR - simple game doesn't need it
+  ssr: false,
+
   future: {
     compatibilityVersion: 4
   },
