@@ -1,0 +1,47 @@
+{
+  "app": {
+    "title": "TicTacGlow",
+    "tagline": "Win and get a promo code! 🎁",
+    "prizeHint": "Win and get a promo code! 🎁"
+  },
+  "game": {
+    "startGame": "✨ Start Game ✨",
+    "playAgain": "✨ Play Again ✨",
+    "yourTurn": "Your turn",
+    "computerThinking": "Computer is thinking...",
+    "win": "Victory!",
+    "lose": "Defeat",
+    "draw": "Draw"
+  },
+  "modal": {
+    "winTitle": "🎉 You Won!",
+    "winSubtitle": "Congratulations! Here's your promo code:",
+    "loseTitle": "😔 Not this time",
+    "loseSubtitle": "Try again — luck is on your side!",
+    "drawTitle": "🤝 It's a Draw!",
+    "drawSubtitle": "Great game! Try again.",
+    "copy": "📋 Copy",
+    "copied": "Copied!"
+  },
+  "settings": {
+    "title": "Settings",
+    "difficulty": "Difficulty",
+    "easy": "Easy",
+    "hard": "Hard",
+    "theme": "Theme",
+    "sound": "Sound",
+    "soundOn": "On",
+    "soundOff": "Off",
+    "language": "Language"
+  },
+  "cell": {
+    "empty": "empty",
+    "label": "Cell {n}, {state}"
+  },
+  "a11y": {
+    "settingsButton": "Settings",
+    "gameBoard": "Tic-tac-toe game board",
+    "themeSelect": "Choose theme"
+  }
+}
+

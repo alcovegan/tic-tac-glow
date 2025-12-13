@@ -8,6 +8,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const { t } = useI18n()
 
 const emit = defineEmits<{
   'update:modelValue': [value: boolean]
@@ -23,7 +24,7 @@ const handleCopy = async () => {
   if (props.promoCode && !isCopying.value) {
     isCopying.value = true
     await copyToClipboard(props.promoCode)
-    displayToast('Скопировано!')
+    displayToast(t('modal.copied'))
 
     // Reset after a short delay
     setTimeout(() => {
@@ -38,18 +39,18 @@ const handlePlayAgain = () => {
 
 const title = computed(() => {
   switch (props.gameStatus) {
-    case 'win': return '🎉 Победа!'
-    case 'lose': return 'В этот раз не вышло'
-    case 'draw': return '🤝 Ничья'
+    case 'win': return t('modal.winTitle')
+    case 'lose': return t('modal.loseTitle')
+    case 'draw': return t('modal.drawTitle')
     default: return ''
   }
 })
 
 const subtitle = computed(() => {
   switch (props.gameStatus) {
-    case 'win': return 'Поздравляем! Вот ваш промокод:'
-    case 'lose': return 'Попробуйте ещё раз — удача на вашей стороне!'
-    case 'draw': return 'Достойная игра! Попробуете ещё?'
+    case 'win': return t('modal.winSubtitle')
+    case 'lose': return t('modal.loseSubtitle')
+    case 'draw': return t('modal.drawSubtitle')
     default: return ''
   }
 })
@@ -72,7 +73,7 @@ const subtitle = computed(() => {
           size="sm"
           @click="handleCopy"
         >
-          📋 Скопировать
+          {{ t('modal.copy') }}
         </UIButton>
       </div>
 
@@ -82,7 +83,7 @@ const subtitle = computed(() => {
         :class="$style.playAgainButton"
         @click="handlePlayAgain"
       >
-        ✨ Сыграть ещё раз ✨
+        {{ t('game.playAgain') }}
       </UIButton>
     </div>
   </UIModal>
@@ -138,4 +139,3 @@ const subtitle = computed(() => {
   width: 100%;
 }
 </style>
-

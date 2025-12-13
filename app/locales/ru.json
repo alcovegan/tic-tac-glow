@@ -1,0 +1,47 @@
+{
+  "app": {
+    "title": "TicTacGlow",
+    "tagline": "Выиграй и получи промокод! 🎁",
+    "prizeHint": "Выиграй и получи промокод! 🎁"
+  },
+  "game": {
+    "startGame": "✨ Начать игру ✨",
+    "playAgain": "✨ Сыграть ещё раз ✨",
+    "yourTurn": "Ваш ход",
+    "computerThinking": "Компьютер думает...",
+    "win": "Победа!",
+    "lose": "Проигрыш",
+    "draw": "Ничья"
+  },
+  "modal": {
+    "winTitle": "🎉 Победа!",
+    "winSubtitle": "Поздравляем! Вот ваш промокод:",
+    "loseTitle": "😔 В этот раз не вышло",
+    "loseSubtitle": "Попробуйте ещё раз — удача рядом!",
+    "drawTitle": "🤝 Ничья!",
+    "drawSubtitle": "Достойная игра! Попробуйте ещё раз.",
+    "copy": "📋 Скопировать",
+    "copied": "Скопировано!"
+  },
+  "settings": {
+    "title": "Настройки",
+    "difficulty": "Сложность",
+    "easy": "Легко",
+    "hard": "Сложно",
+    "theme": "Тема",
+    "sound": "Звук",
+    "soundOn": "Вкл",
+    "soundOff": "Выкл",
+    "language": "Язык"
+  },
+  "cell": {
+    "empty": "пусто",
+    "label": "Ячейка {n}, {state}"
+  },
+  "a11y": {
+    "settingsButton": "Настройки",
+    "gameBoard": "Игровое поле крестики-нолики",
+    "themeSelect": "Выбор темы"
+  }
+}
+

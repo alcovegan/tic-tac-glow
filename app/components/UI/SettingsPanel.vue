@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import type { Difficulty } from '~/utils/game/types'
 
+const { t, locale, locales } = useI18n()
 const { difficulty, setDifficulty } = useGame()
 const { currentTheme, setTheme } = useTheme()
 const { isMuted, toggleMute } = useAudio()
 
-const difficulties: { value: Difficulty; label: string; icon: string }[] = [
-  { value: 'easy', label: 'Легко', icon: '🌸' },
-  { value: 'hard', label: 'Сложно', icon: '🔥' }
+const difficulties: { value: Difficulty; icon: string }[] = [
+  { value: 'easy', icon: '🌸' },
+  { value: 'hard', icon: '🔥' }
 ]
 
 const themes = [
@@ -15,13 +16,35 @@ const themes = [
   { value: 'B', label: 'Patina', color: '#2F6F74' },
   { value: 'C', label: 'Night', color: '#B8A1FF' }
 ]
+
+const languages = [
+  { code: 'ru', label: '🇷🇺', name: 'RU' },
+  { code: 'en', label: '🇬🇧', name: 'EN' }
+]
+
+const setLocale = (code: string) => {
+  locale.value = code
+  if (import.meta.client) {
+    localStorage.setItem('tic-tac-glow-locale', code)
+  }
+}
+
+// Restore saved locale on mount
+onMounted(() => {
+  if (import.meta.client) {
+    const saved = localStorage.getItem('tic-tac-glow-locale')
+    if (saved && (saved === 'ru' || saved === 'en')) {
+      locale.value = saved
+    }
+  }
+})
 </script>
 
 <template>
   <div :class="$style.panel">
     <!-- Difficulty -->
     <div :class="$style.section">
-      <span :class="$style.label">Сложность</span>
+      <span :class="$style.label">{{ t('settings.difficulty') }}</span>
       <div :class="$style.options">
         <button
           v-for="diff in difficulties"
@@ -31,21 +54,21 @@ const themes = [
           @click="setDifficulty(diff.value)"
         >
           <span :class="$style.icon">{{ diff.icon }}</span>
-          <span :class="$style.optionLabel">{{ diff.label }}</span>
+          <span :class="$style.optionLabel">{{ t(`settings.${diff.value}`) }}</span>
         </button>
       </div>
     </div>
 
     <!-- Theme -->
     <div :class="$style.section">
-      <span :class="$style.label">Тема</span>
-      <div :class="$style.themeOptions" role="radiogroup" aria-label="Выбор темы">
+      <span :class="$style.label">{{ t('settings.theme') }}</span>
+      <div :class="$style.themeOptions" role="radiogroup" :aria-label="t('a11y.themeSelect')">
         <button
           v-for="theme in themes"
           :key="theme.value"
           :class="[$style.themeOption, currentTheme === theme.value && $style.activeTheme]"
           :style="{ '--theme-color': theme.color }"
-          :aria-label="`Тема ${theme.label}`"
+          :aria-label="`${t('settings.theme')} ${theme.label}`"
           :aria-checked="currentTheme === theme.value"
           role="radio"
           @click="setTheme(theme.value)"
@@ -55,16 +78,33 @@ const themes = [
       </div>
     </div>
 
+    <!-- Language -->
+    <div :class="$style.section">
+      <span :class="$style.label">{{ t('settings.language') }}</span>
+      <div :class="$style.options">
+        <button
+          v-for="lang in languages"
+          :key="lang.code"
+          :class="[$style.option, $style.langOption, locale === lang.code && $style.active]"
+          :aria-pressed="locale === lang.code"
+          @click="setLocale(lang.code)"
+        >
+          <span :class="$style.langFlag">{{ lang.label }}</span>
+          <span :class="$style.optionLabel">{{ lang.name }}</span>
+        </button>
+      </div>
+    </div>
+
     <!-- Sound -->
     <div :class="$style.section">
-      <span :class="$style.label">Звук</span>
+      <span :class="$style.label">{{ t('settings.sound') }}</span>
       <button
         :class="[$style.soundButton, !isMuted && $style.soundOn]"
         :aria-pressed="!isMuted"
         @click="toggleMute"
       >
         <span :class="$style.soundIcon">{{ isMuted ? '🔇' : '🔊' }}</span>
-        <span :class="$style.soundLabel">{{ isMuted ? 'Выкл' : 'Вкл' }}</span>
+        <span :class="$style.soundLabel">{{ isMuted ? t('settings.soundOff') : t('settings.soundOn') }}</span>
       </button>
     </div>
   </div>
@@ -144,6 +184,15 @@ const themes = [
 .optionLabel {
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+.langOption {
+  padding: var(--spacing-xs) var(--spacing-s);
+  min-height: 40px;
+}
+
+.langFlag {
+  font-size: 1.25rem;
 }
 
 /* Theme options */
@@ -233,4 +282,3 @@ const themes = [
   }
 }
 </style>
-

@@ -6,25 +6,27 @@ interface Props {
   isComputerThinking: boolean
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
+const { t } = useI18n()
 
 const statusText = computed(() => {
-  return {
-    playing: 'Ваш ход',
-    win: 'Победа!',
-    lose: 'Проигрыш',
-    draw: 'Ничья'
+  const map: Record<GameStatus, string> = {
+    playing: t('game.yourTurn'),
+    win: t('game.win'),
+    lose: t('game.lose'),
+    draw: t('game.draw')
   }
+  return map[props.status]
 })
 </script>
 
 <template>
   <div :class="$style.status" role="status" aria-live="polite" aria-atomic="true">
     <template v-if="isComputerThinking">
-      <span :class="[$style.text, 'pulse']">Компьютер думает...</span>
+      <span :class="[$style.text, 'pulse']">{{ t('game.computerThinking') }}</span>
     </template>
     <template v-else>
-      <span :class="$style.text">{{ statusText[status] }}</span>
+      <span :class="$style.text">{{ statusText }}</span>
     </template>
   </div>
 </template>
@@ -41,4 +43,3 @@ const statusText = computed(() => {
   color: var(--text);
 }
 </style>
-

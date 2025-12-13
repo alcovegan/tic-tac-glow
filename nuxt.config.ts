@@ -8,8 +8,22 @@ export default defineNuxtConfig({
   },
 
   modules: [
-    '@vite-pwa/nuxt'
+    '@vite-pwa/nuxt',
+    '@nuxtjs/i18n'
   ],
+
+  i18n: {
+    locales: [
+      { code: 'ru', name: 'Русский', file: 'ru.json' },
+      { code: 'en', name: 'English', file: 'en.json' }
+    ],
+    defaultLocale: 'ru',
+    lazy: true,
+    langDir: 'locales',
+    strategy: 'no_prefix',
+    detectBrowserLanguage: false, // Always use Russian by default
+    vueI18n: './i18n.config.ts'
+  },
 
   css: [
     '~/assets/styles/tokens.css',

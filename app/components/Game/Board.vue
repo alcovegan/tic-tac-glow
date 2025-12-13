@@ -11,6 +11,8 @@ const props = withDefaults(defineProps<Props>(), {
   disabled: false
 })
 
+const { t } = useI18n()
+
 const emit = defineEmits<{
   cellClick: [index: number]
 }>()
@@ -63,7 +65,7 @@ onUnmounted(() => {
       :class="$style.board"
       :style="{ gap: `${gap}px` }"
       role="grid"
-      aria-label="Игровое поле крестики-нолики"
+      :aria-label="t('a11y.gameBoard')"
     >
       <GameCell
         v-for="(cell, index) in board"

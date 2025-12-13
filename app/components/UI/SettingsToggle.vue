@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const isOpen = ref(false)
 
 const toggle = () => {
@@ -33,7 +34,7 @@ onUnmounted(() => {
       :class="[$style.toggleButton, isOpen && $style.active]"
       :aria-expanded="isOpen"
       aria-controls="settings-panel"
-      aria-label="Настройки"
+      :aria-label="t('a11y.settingsButton')"
       @click="toggle"
     >
       <span :class="$style.icon">⚙️</span>

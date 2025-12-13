@@ -13,6 +13,8 @@ const props = withDefaults(defineProps<Props>(), {
   isWinningCell: false
 })
 
+const { t } = useI18n()
+
 const emit = defineEmits<{
   click: [index: number]
 }>()
@@ -32,8 +34,8 @@ const handleKeydown = (event: KeyboardEvent) => {
 
 const ariaLabel = computed(() => {
   const position = props.index + 1
-  const state = props.value || 'пусто'
-  return `Ячейка ${position}, ${state}`
+  const state = props.value || t('cell.empty')
+  return t('cell.label', { n: position, state })
 })
 </script>
 

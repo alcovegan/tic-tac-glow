@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const { t } = useI18n()
+
 // Initialize theme
 const { initTheme } = useTheme()
 const { checkReducedMotion } = useReducedMotion()
@@ -81,11 +83,11 @@ useHead({
     <!-- Start Screen -->
     <template v-if="!gameStarted">
       <div :class="$style.startScreen">
-        <h1 :class="$style.logo">TicTacGlow</h1>
-        <p :class="$style.tagline">Выиграй и получи промокод! 🎁</p>
+        <h1 :class="$style.logo">{{ t('app.title') }}</h1>
+        <p :class="$style.tagline">{{ t('app.tagline') }}</p>
 
         <button :class="$style.startButton" @click="startGame">
-          ✨ Начать игру ✨
+          {{ t('game.startGame') }}
         </button>
       </div>
     </template>
@@ -105,7 +107,7 @@ useHead({
           @cell-click="onCellClick"
         />
 
-        <p :class="$style.prizeHint">Выиграй и получи промокод! 🎁</p>
+        <p :class="$style.prizeHint">{{ t('app.prizeHint') }}</p>
       </main>
     </template>
 
