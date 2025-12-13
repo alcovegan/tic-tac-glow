@@ -116,10 +116,12 @@ useHead({
     />
 
     <!-- Toast notification -->
-    <UIToast
-      :show="showToast"
-      :message="toastMessage"
-    />
+    <ClientOnly>
+      <UIToast
+        :show="showToast"
+        :message="toastMessage"
+      />
+    </ClientOnly>
 
     <!-- Confetti effect -->
     <EffectsConfetti :trigger="triggerConfetti" />

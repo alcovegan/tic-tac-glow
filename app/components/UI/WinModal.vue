@@ -16,11 +16,19 @@ const emit = defineEmits<{
 
 const { displayToast } = useGame()
 
+// Prevent double-click
+const isCopying = ref(false)
+
 const handleCopy = async () => {
-  if (props.promoCode) {
+  if (props.promoCode && !isCopying.value) {
+    isCopying.value = true
     await copyToClipboard(props.promoCode)
-    // Always show toast (clipboard usually works even if API returns error)
     displayToast('Скопировано!')
+    
+    // Reset after a short delay
+    setTimeout(() => {
+      isCopying.value = false
+    }, 500)
   }
 }
 

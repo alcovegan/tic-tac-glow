@@ -38,7 +38,7 @@ onUnmounted(() => {
     >
       <span :class="$style.icon">⚙️</span>
     </button>
-    
+
     <Transition name="settings">
       <div v-if="isOpen" id="settings-panel" :class="$style.dropdown">
         <UISettingsPanel />
@@ -106,16 +106,16 @@ onUnmounted(() => {
     bottom: var(--spacing-m);
     right: var(--spacing-m);
   }
-  
+
   .toggleButton {
     width: 48px;
     height: 48px;
   }
-  
+
   .icon {
     font-size: 1.25rem;
   }
-  
+
   .dropdown {
     position: fixed;
     bottom: calc(48px + var(--spacing-m) + var(--spacing-s));
