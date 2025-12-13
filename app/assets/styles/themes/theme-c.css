@@ -1,0 +1,21 @@
+/* Theme C: Night Calm Dark */
+[data-theme="C"] {
+  --bg: #0B1220;
+  --surface: #101A2E;
+  --text: #E5E7EB;
+  --muted: #9CA3AF;
+  --primary: #B8A1FF;
+  --secondary: #7AE7C7;
+  --grid: #22304A;
+  --cellHover: rgba(184, 161, 255, 0.12);
+  --focus: #7AE7C7;
+  --win: #FFD166;
+  --lose: #6B7280;
+  
+  /* Derived colors */
+  --primary-dark: #9B82E8;
+  --secondary-dark: #5FD1AF;
+  --surface-elevated: #152238;
+  --backdrop: rgba(11, 18, 32, 0.7);
+}
+

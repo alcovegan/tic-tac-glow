@@ -1,0 +1,21 @@
+/* Theme B: Patina Linen Calm */
+[data-theme="B"] {
+  --bg: #F7F1EA;
+  --surface: #FFFFFF;
+  --text: #1F2937;
+  --muted: #6B7280;
+  --primary: #2F6F74;
+  --secondary: #C9A46A;
+  --grid: #E6DED6;
+  --cellHover: rgba(47, 111, 116, 0.10);
+  --focus: #2F6F74;
+  --win: #FFD27A;
+  --lose: #9CA3AF;
+  
+  /* Derived colors */
+  --primary-dark: #245558;
+  --secondary-dark: #B08F55;
+  --surface-elevated: #FFFFFF;
+  --backdrop: rgba(31, 41, 55, 0.4);
+}
+

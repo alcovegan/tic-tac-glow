@@ -1,0 +1,82 @@
+:root {
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0.0, 1, 1);
+
+  --t-xxs: 50ms;
+  --t-xs: 100ms;
+  --t-s: 150ms;
+  --t-m: 200ms;
+  --t-l: 280ms;
+  --t-l-out: 200ms;
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-s: 16px;
+  --spacing-m: 24px;
+  --spacing-l: 32px;
+  --spacing-xl: 48px;
+
+  /* Border radius */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+
+  /* Shadows */
+  --shadow-s: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-m: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-l: 0 8px 32px rgba(0, 0, 0, 0.16);
+
+  /* Breakpoints (for reference) */
+  --bp-mobile: 480px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+}
+
+/* Global reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: 'DM Sans', 'Avenir', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color var(--t-m) var(--ease-standard),
+              color var(--t-m) var(--ease-standard);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Critical UI can have short transitions */
+  .modal,
+  .winning-line {
+    transition-duration: 100ms !important;
+  }
+}
+

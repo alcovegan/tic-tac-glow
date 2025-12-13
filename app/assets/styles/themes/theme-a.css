@@ -1,0 +1,22 @@
+/* Theme A: Soft Premium Pastel (default) */
+[data-theme="A"],
+:root {
+  --bg: #FFF8F3;
+  --surface: #FFFFFF;
+  --text: #1F2937;
+  --muted: #6B7280;
+  --primary: #F4B6C2;
+  --secondary: #A7C7B5;
+  --grid: #E6E0DC;
+  --cellHover: rgba(244, 182, 194, 0.14);
+  --focus: #A7C7B5;
+  --win: #FFD27A;
+  --lose: #9CA3AF;
+  
+  /* Derived colors */
+  --primary-dark: #E8A0AD;
+  --secondary-dark: #8FB3A0;
+  --surface-elevated: #FFFFFF;
+  --backdrop: rgba(31, 41, 55, 0.4);
+}
+

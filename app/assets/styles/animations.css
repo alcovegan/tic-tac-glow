@@ -1,0 +1,162 @@
+/* Symbol appearance animation */
+@keyframes symbolAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.symbol-appear {
+  animation: symbolAppear var(--t-s) var(--ease-out) forwards;
+}
+
+/* Modal entrance */
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.modal-enter {
+  animation: modalEnter var(--t-l) var(--ease-out) forwards;
+}
+
+.modal-exit {
+  animation: modalExit var(--t-l-out) var(--ease-in) forwards;
+}
+
+/* Backdrop */
+@keyframes backdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdropExit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.backdrop-enter {
+  animation: backdropEnter var(--t-m) var(--ease-out) forwards;
+}
+
+.backdrop-exit {
+  animation: backdropExit var(--t-m) var(--ease-in) forwards;
+}
+
+/* Toast */
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.toast-enter {
+  animation: toastEnter var(--t-m) var(--ease-out) forwards;
+}
+
+.toast-exit {
+  animation: toastExit var(--t-m) var(--ease-in) forwards;
+}
+
+/* Winning line */
+@keyframes winLineAppear {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 100%;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes winLineSettle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+
+.winning-line-appear {
+  animation: winLineAppear var(--t-m) var(--ease-out) forwards,
+             winLineSettle 250ms var(--ease-standard) 200ms forwards;
+}
+
+/* Pulse for thinking indicator */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse {
+  animation: pulse 1.2s var(--ease-standard) infinite;
+}
+
+/* Button press */
+@keyframes buttonPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.button-press {
+  animation: buttonPress var(--t-xs) var(--ease-standard);
+}
+
