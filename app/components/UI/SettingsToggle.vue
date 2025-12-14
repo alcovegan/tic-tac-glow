@@ -1,8 +1,10 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const { playSound } = useAudio()
 const isOpen = ref(false)
 
 const toggle = () => {
+  playSound('tap')
   isOpen.value = !isOpen.value
 }
 
