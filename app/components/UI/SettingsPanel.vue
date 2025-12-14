@@ -4,7 +4,7 @@ import type { Difficulty } from '~/utils/game/types'
 const { t, locale, setLocale: i18nSetLocale } = useI18n()
 const { difficulty, setDifficulty } = useGame()
 const { currentTheme, setTheme } = useTheme()
-const { isMuted, toggleMute } = useAudio()
+const { isMuted, toggleMute, playSound } = useAudio()
 
 // Cookie for i18n persistence (same key as detectBrowserLanguage.cookieKey)
 const localeCookie = useCookie('i18n_locale', {
@@ -28,10 +28,31 @@ const languages = [
   { code: 'en', label: '🇬🇧', name: 'EN' }
 ]
 
+const handleDifficultyChange = (value: Difficulty) => {
+  playSound('tap')
+  setDifficulty(value)
+}
+
+const handleThemeChange = (value: string) => {
+  playSound('tap')
+  setTheme(value)
+}
+
 const changeLocale = async (code: string) => {
+  playSound('tap')
   await i18nSetLocale(code)
   // Explicitly save to cookie for SSR
   localeCookie.value = code
+}
+
+const handleSoundToggle = () => {
+  // If sound is currently muted, we're turning it ON - play sound
+  // If sound is currently on, we're turning it OFF - don't play
+  const willBeEnabled = isMuted.value
+  toggleMute()
+  if (willBeEnabled) {
+    playSound('tap')
+  }
 }
 </script>
 
@@ -46,7 +67,7 @@ const changeLocale = async (code: string) => {
           :key="diff.value"
           :class="[$style.option, difficulty === diff.value && $style.active]"
           :aria-pressed="difficulty === diff.value"
-          @click="setDifficulty(diff.value)"
+          @click="handleDifficultyChange(diff.value)"
         >
           <span :class="$style.icon">{{ diff.icon }}</span>
           <span :class="$style.optionLabel">{{ t(`settings.${diff.value}`) }}</span>
@@ -66,7 +87,7 @@ const changeLocale = async (code: string) => {
           :aria-label="`${t('settings.theme')} ${theme.label}`"
           :aria-checked="currentTheme === theme.value"
           role="radio"
-          @click="setTheme(theme.value)"
+          @click="handleThemeChange(theme.value)"
         >
           <span :class="$style.themeCircle" />
         </button>
@@ -96,7 +117,7 @@ const changeLocale = async (code: string) => {
       <button
         :class="[$style.soundButton, !isMuted && $style.soundOn]"
         :aria-pressed="!isMuted"
-        @click="toggleMute"
+        @click="handleSoundToggle"
       >
         <span :class="$style.soundIcon">{{ isMuted ? '🔇' : '🔊' }}</span>
         <span :class="$style.soundLabel">{{ isMuted ? t('settings.soundOff') : t('settings.soundOn') }}</span>

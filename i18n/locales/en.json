@@ -14,11 +14,11 @@
     "draw": "Draw"
   },
   "modal": {
-    "winTitle": "🎉 You Won!",
+    "winTitle": "You Won! 🎉",
     "winSubtitle": "Congratulations! Here's your promo code:",
-    "loseTitle": "😔 Not this time",
+    "loseTitle": "Not this time 😔",
     "loseSubtitle": "Try again — luck is on your side!",
-    "drawTitle": "🤝 It's a Draw!",
+    "drawTitle": "It's a Draw! 🤝",
     "drawSubtitle": "Great game! Try again.",
     "copy": "📋 Copy",
     "copied": "Copied!"
