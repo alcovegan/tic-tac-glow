@@ -4,7 +4,7 @@ const AUDIO_MUTED_KEY = 'tic-tac-glow-audio-muted'
 
 // Background music tracks (add more files as needed)
 const BACKGROUND_TRACKS = [
-  '/sounds/background-music.mp3',
+  '/sounds/background-music-1.mp3',
   '/sounds/background-music-2.mp3',
   '/sounds/background-music-3.mp3'
 ]
