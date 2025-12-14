@@ -66,17 +66,22 @@ export const useAudio = () => {
     const randomIndex = Math.floor(Math.random() * availableTracks.length)
     currentTrackIndex.value = randomIndex
 
+    const selectedTrack = availableTracks[randomIndex] ?? BACKGROUND_TRACKS[0]
+    const fallbackTrack = BACKGROUND_TRACKS[0]
+
+    if (!selectedTrack) return
+
     // Preload the selected background music
     backgroundMusic.value = new Howl({
-      src: [availableTracks[randomIndex]],
+      src: [selectedTrack],
       loop: true,
       volume: musicVolume.value,
       preload: true,
       onloaderror: () => {
         // If this track fails, try the first one as fallback
-        if (randomIndex !== 0) {
+        if (randomIndex !== 0 && fallbackTrack) {
           backgroundMusic.value = new Howl({
-            src: [BACKGROUND_TRACKS[0]],
+            src: [fallbackTrack],
             loop: true,
             volume: musicVolume.value,
             preload: true
