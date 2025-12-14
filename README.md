@@ -8,12 +8,13 @@
 
 ## ✨ Возможности
 
-- 🎯 **Непобедимый AI** — алгоритм Minimax с alpha-beta pruning
+- 🎯 **Два режима AI** — Лёгкий (случайные ходы) и Сложный (непобедимый Minimax с alpha-beta pruning)
 - 🎨 **3 красивые темы** — Pastel, Patina, Night
 - 🎁 **Промокоды за победу** — 5-значный код с копированием в буфер
 - 📱 **Telegram уведомления** — отправка результатов в чат
-- 🎵 **Аудио система** — фоновая музыка и звуковые эффекты
+- 🎵 **Аудио система** — 3 фоновые мелодии на выбор и звуковые эффекты
 - 🎉 **Конфетти** — праздничная анимация при победе
+- 🌐 **Мультиязычность** — русский и английский интерфейс
 - ♿ **Accessibility** — полная поддержка клавиатуры и screen readers
 - 📱 **Responsive** — работает на всех устройствах от 320px
 
@@ -53,8 +54,15 @@ TELEGRAM_CHAT_ID=123456789
 ### 4. Добавьте звуковые файлы
 
 Положите в `public/sounds/`:
-- `background-music.mp3` — фоновая музыка (lo-fi, ambient, 60-80 BPM)
-- `click.mp3` — звук клика (50-100ms)
+
+**Фоновая музыка (выбирается случайно при загрузке):**
+- `background-music-1.mp3` — фоновая музыка #1 (lo-fi, ambient, 60-80 BPM)
+- `background-music-2.mp3` — фоновая музыка #2
+- `background-music-3.mp3` — фоновая музыка #3
+
+**Звуковые эффекты:**
+- `click.mp3` — звук хода (50-100ms)
+- `tap.mp3` — звук нажатия на UI элементы (50-100ms)
 - `win.mp3` — победа (1-2s)
 - `lose.mp3` — проигрыш (1-2s)
 - `draw.mp3` — ничья (0.5-1s)
@@ -75,47 +83,79 @@ npm run dev
 tic-tac-glow/
 ├── app/
 │   ├── app.vue
-│   └── pages/
-│       └── index.vue          # Главная страница
-├── components/
-│   ├── Game/                  # Игровые компоненты
-│   │   ├── Board.vue
-│   │   ├── Cell.vue
-│   │   ├── WinningLine.vue
-│   │   └── GameStatus.vue
-│   ├── UI/                    # UI компоненты
-│   │   ├── Button.vue
-│   │   ├── Modal.vue
-│   │   ├── WinModal.vue
-│   │   ├── Toast.vue
-│   │   └── ThemeToggle.vue
-│   ├── Effects/               # Визуальные эффекты
-│   │   ├── Confetti.vue
-│   │   └── BlobBackground.vue
-│   └── Audio/
-│       └── SoundControl.vue
-├── composables/
-│   ├── useGame.ts             # Игровая логика
-│   ├── useTheme.ts            # Управление темами
-│   ├── useAudio.ts            # Аудио система
-│   └── useReducedMotion.ts    # Prefers-reduced-motion
+│   ├── pages/
+│   │   └── index.vue              # Главная страница
+│   ├── components/
+│   │   ├── Game/                  # Игровые компоненты
+│   │   │   ├── Board.vue
+│   │   │   ├── Cell.vue
+│   │   │   ├── WinningLine.vue
+│   │   │   └── GameStatus.vue
+│   │   ├── UI/                    # UI компоненты
+│   │   │   ├── Button.vue
+│   │   │   ├── Modal.vue
+│   │   │   ├── WinModal.vue
+│   │   │   ├── Toast.vue
+│   │   │   ├── ThemeToggle.vue
+│   │   │   ├── SettingsPanel.vue
+│   │   │   └── SettingsToggle.vue
+│   │   ├── Effects/               # Визуальные эффекты
+│   │   │   ├── Confetti.vue
+│   │   │   └── BlobBackground.vue
+│   │   └── Audio/
+│   │       └── SoundControl.vue
+│   ├── composables/
+│   │   ├── useGame.ts             # Игровая логика
+│   │   ├── useTheme.ts            # Управление темами
+│   │   ├── useAudio.ts            # Аудио система
+│   │   └── useReducedMotion.ts    # Prefers-reduced-motion
+│   ├── utils/
+│   │   ├── game/
+│   │   │   ├── types.ts
+│   │   │   ├── gameLogic.ts
+│   │   │   └── minimax.ts
+│   │   ├── promo/
+│   │   │   └── generatePromo.ts
+│   │   └── clipboard.ts
+│   └── assets/styles/
+│       ├── tokens.css
+│       ├── animations.css
+│       └── themes/
+│           ├── theme-a.css
+│           ├── theme-b.css
+│           └── theme-c.css
 ├── server/
 │   └── api/
-│       └── telegram.post.ts   # Telegram API
-├── utils/
-│   ├── game/
-│   │   ├── types.ts
-│   │   ├── gameLogic.ts
-│   │   └── minimax.ts
-│   ├── promo/
-│   │   └── generatePromo.ts
-│   └── clipboard.ts
-├── assets/styles/
-│   ├── tokens.css
-│   ├── animations.css
-│   └── themes/
-└── public/sounds/
+│       └── telegram.post.ts       # Telegram API
+├── i18n/
+│   └── locales/
+│       ├── ru.json                # Русская локализация
+│       └── en.json                # Английская локализация
+├── deploy/
+│   ├── ansible/                   # Ansible playbook
+│   │   ├── playbook.yml
+│   │   ├── inventory.ini
+│   │   └── *.j2                   # Шаблоны конфигов
+│   ├── deploy.sh                  # Скрипт деплоя
+│   └── README.md                  # Документация деплоя
+├── scripts/
+│   └── generate-icons.mjs         # Генерация иконок
+├── public/
+│   ├── sounds/                    # Звуковые файлы
+│   └── *.png                      # PWA иконки
+├── i18n.config.ts
+├── nuxt.config.ts
+└── package.json
 ```
+
+## 🎮 Режимы сложности
+
+| Режим | Описание |
+|-------|----------|
+| 🟢 Лёгкий | AI делает случайные ходы — можно выиграть! |
+| 🔴 Сложный | Непобедимый AI с алгоритмом Minimax |
+
+Переключение режима — в панели настроек (шестерёнка).
 
 ## 🎨 Темы
 
@@ -135,6 +175,26 @@ npm run generate # Генерация статического сайта
 ```
 
 ## 🚀 Деплой
+
+### VPS с Ansible (рекомендуемый)
+
+Проект включает готовые Ansible playbooks для деплоя на свой сервер с PM2 и Nginx.
+
+```bash
+cd deploy
+./deploy.sh         # Быстрый деплой (rsync)
+./deploy.sh full    # Полный деплой с SSL
+```
+
+Подробная документация: [deploy/README.md](deploy/README.md)
+
+**Режимы деплоя:**
+| Режим | Команда | Описание |
+|-------|---------|----------|
+| quick | `./deploy.sh` | Быстрый rsync (по умолчанию) |
+| code | `./deploy.sh code` | Ansible: сборка + код + PM2 |
+| nginx | `./deploy.sh nginx` | Ansible: только nginx конфиг |
+| full | `./deploy.sh full` | Ansible: полный деплой + SSL |
 
 ### Vercel
 
@@ -161,6 +221,8 @@ npm run generate # Генерация статического сайта
 - **[TypeScript](https://www.typescriptlang.org)** — Типизация
 - **[Howler.js](https://howlerjs.com)** — Аудио
 - **[canvas-confetti](https://www.npmjs.com/package/canvas-confetti)** — Конфетти
+- **[@nuxtjs/i18n](https://i18n.nuxtjs.org)** — Мультиязычность
+- **[Ansible](https://www.ansible.com)** — Автоматизация деплоя
 
 ## ♿ Accessibility
 
