@@ -141,10 +141,10 @@ export const useAudio = () => {
     if (import.meta.client) {
       localStorage.setItem(AUDIO_MUTED_KEY, String(isMuted.value))
 
+      // Only pause music when muting, don't auto-play when unmuting
+      // Music should only start when game begins
       if (isMuted.value) {
         backgroundMusic.value?.pause()
-      } else {
-        backgroundMusic.value?.play()
       }
     }
   }
