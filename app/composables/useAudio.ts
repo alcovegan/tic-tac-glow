@@ -15,6 +15,7 @@ export const useAudio = () => {
   const isMuted = useState('audioMuted', () => false)
   const isPreloaded = useState('audioPreloaded', () => false)
   const isInitialized = useState('audioInitialized', () => false)
+  const musicWasStarted = useState('musicWasStarted', () => false)
   const currentTrackIndex
    = useState('currentTrackIndex', () => -1)
 
@@ -118,11 +119,13 @@ export const useAudio = () => {
   const playBackgroundMusic = () => {
     if (!import.meta.client || isMuted.value) return
     backgroundMusic.value?.play()
+    musicWasStarted.value = true
   }
 
   const stopBackgroundMusic = () => {
     if (!import.meta.client) return
     backgroundMusic.value?.stop()
+    musicWasStarted.value = false
   }
 
   const pauseBackgroundMusic = () => {
@@ -141,10 +144,15 @@ export const useAudio = () => {
     if (import.meta.client) {
       localStorage.setItem(AUDIO_MUTED_KEY, String(isMuted.value))
 
-      // Only pause music when muting, don't auto-play when unmuting
-      // Music should only start when game begins
       if (isMuted.value) {
+        // Muting - pause music
         backgroundMusic.value?.pause()
+      } else {
+        // Unmuting - resume music if it was playing before mute
+        // Only resume if music was started at least once (not on first page load)
+        if (backgroundMusic.value && musicWasStarted.value && backgroundMusic.value.state() === 'loaded') {
+          backgroundMusic.value.play()
+        }
       }
     }
   }
@@ -156,7 +164,14 @@ export const useAudio = () => {
       localStorage.setItem(AUDIO_MUTED_KEY, String(muted))
 
       if (muted) {
+        // Muting - pause music
         backgroundMusic.value?.pause()
+      } else {
+        // Unmuting - resume music if it was playing before mute
+        // Only resume if music was started at least once
+        if (backgroundMusic.value && musicWasStarted.value && backgroundMusic.value.state() === 'loaded') {
+          backgroundMusic.value.play()
+        }
       }
     }
   }
